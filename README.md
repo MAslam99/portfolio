@@ -35,8 +35,8 @@ The in-page header is the one from the reference screens — **not** the showcas
 - `MA.` wordmark and Home / About / Skills / Projects / Experience / Contact links.
 - Blue **Download CV** pill on the right.
 - Scrollspy highlights the section currently in view.
-- Below 900 px the links collapse into a burger menu; the CV download stays available
-  inside the menu.
+- Below 900 px the links collapse into a burger menu; the Download CV pill stays
+  visible in the header (and is repeated in the menu).
 
 The showcase strip (name, "Build • Innovate • Inspire", page count) exists only on
 `showcase.html`, matching the reference board.

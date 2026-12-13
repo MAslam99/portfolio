@@ -1,6 +1,6 @@
 ﻿import { MapPin, Mail, Briefcase, Download, ArrowRight } from 'lucide-react'
 import { CV_URL } from '../ui'
-import dp from '../assets/aslam.png'
+import dp from '../assets/aslam-waist.png'
 
 export default function About() {
   return (

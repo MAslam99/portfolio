@@ -57,7 +57,8 @@ Edit the content/style in `scripts/make-cv.mjs` and re-run the command.
 The portrait uses the supplied DP (`Muhammad Aslam dp.WEBP`), background removed and
 trimmed:
 
-- `src/assets/aslam.png` — full transparent cutout (hero + about card).
+- `src/assets/aslam.png` — full transparent cutout (hero).
+- `src/assets/aslam-waist.png` — waist-up crop (About portrait card).
 - `src/assets/aslam-face.png` — square head-and-shoulders crop (testimonial avatar + CV).
 
 Both are transparent PNGs, so the page gradients and glows show through.

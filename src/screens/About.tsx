@@ -42,7 +42,7 @@ export default function About() {
           </span>
           <div>
             <div className="k">Email</div>
-            <a className="v" href="mailto:aslam@example.com" style={{ textDecoration: 'none' }}>aslam@example.com</a>
+            <a className="v" href="mailto:aslammushaikh@gmail.com" style={{ textDecoration: 'none' }}>aslammushaikh@gmail.com</a>
           </div>
         </div>
         <div className="info-cell">

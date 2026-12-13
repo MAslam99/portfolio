@@ -137,7 +137,7 @@ No path configuration is needed because `base` is relative.
 The design is final; these details should be replaced with real values before sharing
 widely:
 
-- **Email:** `aslam@example.com` (About, Contact, Footer, `mailto:` form).
+- **Email:** `aslammushaikh@gmail.com` (used in About, Contact, Footer, CV and the `mailto:` form).
 - **Location:** Pakistan.
 - **Social links:** `github.com/MAslam99`, plus placeholder LinkedIn / X / YouTube URLs.
 - **Projects:** links point to the GitHub profile; previews are hand-built HTML/CSS

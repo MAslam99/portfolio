@@ -94,7 +94,7 @@ export function Contact() {
     const body = encodeURIComponent(
       `${fd.get('message')}\n\n— ${fd.get('name')} (${fd.get('email')})`,
     )
-    window.location.href = `mailto:aslam@example.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:aslammushaikh@gmail.com?subject=${subject}&body=${body}`
     setSent(true)
   }
 
@@ -109,7 +109,7 @@ export function Contact() {
             <span className="icon-tile" style={{ width: 44, height: 44 }}><Mail size={20} color="#4aa6ff" /></span>
             <div>
               <div className="k">Email</div>
-              <a className="v" href="mailto:aslam@example.com" style={{ textDecoration: 'none' }}>aslam@example.com</a>
+              <a className="v" href="mailto:aslammushaikh@gmail.com" style={{ textDecoration: 'none' }}>aslammushaikh@gmail.com</a>
             </div>
           </div>
 
@@ -155,7 +155,7 @@ export function Contact() {
             Send Message <Send size={16} strokeWidth={2} />
           </button>
           <div className="form-note">
-            {sent ? 'Opening your email app…' : 'Or email me directly at aslam@example.com'}
+            {sent ? 'Opening your email app…' : 'Or email me directly at aslammushaikh@gmail.com'}
           </div>
         </form>
       </div>
@@ -223,8 +223,8 @@ export function Footer() {
       </div>
 
       <div className="fright">
-        <a className="fmail" href="mailto:aslam@example.com">
-          <Mail size={15} color="#8fb8ea" /> aslam@example.com
+        <a className="fmail" href="mailto:aslammushaikh@gmail.com">
+          <Mail size={15} color="#8fb8ea" /> aslammushaikh@gmail.com
         </a>
         <div className="fcopy">© 2025 Muhammad Aslam. All rights reserved.</div>
       </div>

@@ -83,7 +83,7 @@ const html = `<!doctype html>
       <h1>Muhammad Aslam</h1>
       <div class="role">Full Stack Developer &amp; AI Enthusiast</div>
       <div class="contact">
-        <span><b>Email:</b> aslam@example.com</span>
+        <span><b>Email:</b> aslammushaikh@gmail.com</span>
         <span><b>Location:</b> Pakistan</span>
         <span><b>GitHub:</b> github.com/MAslam99</span>
         <span><b>LinkedIn:</b> linkedin.com/in/muhammadaslam99</span>
@@ -170,7 +170,7 @@ const html = `<!doctype html>
 
   <div class="foot">
     <span>Muhammad Aslam — Curriculum Vitae</span>
-    <span>aslam@example.com · github.com/MAslam99</span>
+    <span>aslammushaikh@gmail.com · github.com/MAslam99</span>
   </div>
 </div>
 </body>

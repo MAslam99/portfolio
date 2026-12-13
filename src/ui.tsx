@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ReactNode, CSSProperties } from 'react'
 import {
   ArrowRight, ArrowUpRight, Download,
@@ -5,6 +6,7 @@ import {
   ShieldCheck, Zap, Database, Cloud, PenTool, Search, Gauge, Award,
   Trophy, BadgeCheck, Quote, Send, ArrowUp, Globe, Check, Sparkles, Boxes,
   Cpu, Terminal, GitBranch, Monitor, Accessibility, Users, Compass,
+  Menu, X,
 } from 'lucide-react'
 import { Github, Linkedin, Twitter, Dribbble, Figma } from './brand'
 
@@ -37,6 +39,7 @@ export function Logo({ size = 36, showWord = true, word = 'Muhammad Aslam' }: { 
 const LINKS = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact']
 
 export function Nav({ active = 'Home', cta = true }: { active?: string; cta?: boolean }) {
+  const [open, setOpen] = useState(false)
   return (
     <nav className="nav">
       <Logo />
@@ -61,7 +64,31 @@ export function Nav({ active = 'Home', cta = true }: { active?: string; cta?: bo
         >
           <Github size={14} />
         </a>
+        <button
+          type="button"
+          className="nav-burger"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X size={16} /> : <Menu size={16} />}
+        </button>
       </div>
+
+      {open && (
+        <div className="nav-menu">
+          {LINKS.map((l) => (
+            <a
+              key={l}
+              className={l === active ? 'active' : undefined}
+              href={'#' + l.toLowerCase()}
+              onClick={() => setOpen(false)}
+            >
+              {l}
+            </a>
+          ))}
+        </div>
+      )}
     </nav>
   )
 }

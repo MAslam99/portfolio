@@ -28,6 +28,30 @@ npm run preview      # http://localhost:4173
 `vite.config.ts` uses `base: './'`, so the generated `dist/` works from any
 sub-path (e.g. GitHub Pages at `/portfolio/`).
 
+## Responsive behaviour
+
+The screens are authored on a fixed 1440 px canvas — that is what makes the
+showcase board pixel-perfect. The one-page site behaves differently:
+
+- **≥ 901 px** — the 1440 px canvas is scaled to fit the viewport (tablet and desktop).
+- **≤ 900 px** — the same screens reflow at natural width: stacked sections, a
+  two-column stat grid, single-column cards, a compact nav with a menu button,
+  and adjusted type scale. No horizontal scrolling.
+
+The showcase board (`showcase.html`) is always rendered at its full 6400 × 3660 size
+and is intended for screenshots, not browsing on a phone.
+
+## Deploy to GitHub Pages
+
+A workflow is included at `.github/workflows/deploy.yml`. It builds the site and
+publishes `dist/` on every push to `main`.
+
+1. Push the repo to GitHub.
+2. In **Settings → Pages**, set **Source** to **GitHub Actions** (one-time).
+3. The site goes live at `https://<user>.github.io/portfolio/`.
+
+No path configuration is needed because `base` is already relative.
+
 ## Screenshots (optional)
 
 The capture scripts render `dist/` with `puppeteer-core` using the local Chrome

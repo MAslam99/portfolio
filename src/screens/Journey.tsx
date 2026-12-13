@@ -41,8 +41,8 @@ export function Experience({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="Experience" />}
 
-      <div style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div className="m-pad" style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
+        <div className="m-head" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
             <div className="eyebrow">07 — Journey</div>
             <h2 className="h2" style={{ marginTop: 13 }}>My Journey</h2>
@@ -59,7 +59,7 @@ export function Experience({ nav = true }: { nav?: boolean }) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 24, marginTop: 26 }}>
+        <div className="journey-body" style={{ display: 'flex', gap: 24, marginTop: 26 }}>
           {/* experience */}
           <div style={{ flex: 1 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
@@ -95,7 +95,7 @@ export function Experience({ nav = true }: { nav?: boolean }) {
               ))}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 22, paddingTop: 16, borderTop: '1px dashed rgba(255,255,255,.09)' }}>
+            <div className="cv-row" style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 22, paddingTop: 16, borderTop: '1px dashed rgba(255,255,255,.09)' }}>
               <div className="btn btn-ghost btn-sm"><Download size={12} /> Download full CV</div>
               <span style={{ fontSize: 9.5, color: '#64748b' }}>References available on request</span>
               <span style={{ marginLeft: 'auto', fontSize: 9, color: '#334155', fontFamily: 'JetBrains Mono, monospace' }}>PDF · 2 PAGES · UPDATED NOV 2026</span>
@@ -184,8 +184,8 @@ export function Achievements({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="" />}
 
-      <div style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div className="m-pad" style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
+        <div className="m-head" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
             <div className="eyebrow">08 — Recognition</div>
             <h2 className="h2" style={{ marginTop: 13 }}>Achievements &amp; Certifications</h2>
@@ -193,16 +193,16 @@ export function Achievements({ nav = true }: { nav?: boolean }) {
           <div style={{ fontSize: 9.5, color: '#64748b', fontFamily: 'JetBrains Mono, monospace', paddingBottom: 5 }}>VERIFIED · 2019 — 2026</div>
         </div>
 
-        <div className="card" style={{ marginTop: 22, display: 'flex', alignItems: 'center', padding: '16px 10px', height: 82 }}>
+        <div className="card ach-stats" style={{ marginTop: 22, display: 'flex', alignItems: 'center', padding: '16px 10px', height: 82 }}>
           {STATS.map((s, i) => (
-            <div key={s.l} style={{ flex: 1, padding: '0 24px', borderLeft: i ? '1px solid rgba(255,255,255,.07)' : 'none', display: 'flex', alignItems: 'baseline', gap: 10 }}>
+            <div key={s.l} className="ach-stat" style={{ flex: 1, padding: '0 24px', borderLeft: i ? '1px solid rgba(255,255,255,.07)' : 'none', display: 'flex', alignItems: 'baseline', gap: 10 }}>
               <div style={{ fontSize: 26, fontWeight: 600, letterSpacing: '-0.04em', color: '#f8fafc' }}>{s.v}</div>
               <div style={{ fontSize: 10, color: '#7c8ba1' }}>{s.l}</div>
             </div>
           ))}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginTop: 14 }}>
+        <div className="awards-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginTop: 14 }}>
           {AWARDS.map((a) => {
             const I = a.icon
             return (
@@ -225,13 +225,13 @@ export function Achievements({ nav = true }: { nav?: boolean }) {
           })}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 14, padding: '10px 14px', borderRadius: 10, border: '1px dashed rgba(255,255,255,.1)' }}>
+        <div className="ach-note" style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 14, padding: '10px 14px', borderRadius: 10, border: '1px dashed rgba(255,255,255,.1)' }}>
           <BadgeCheck size={13} style={{ color: '#34d399' }} />
           <span style={{ fontSize: 9.8, color: '#7c8ba1' }}>All credentials verified — references and certificates available on request.</span>
           <span style={{ marginLeft: 'auto', fontSize: 9.5, color: '#93c5fd' }}>View all 24 credentials →</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 26, marginTop: 18, padding: '0 4px' }}>
+        <div className="ach-brands" style={{ display: 'flex', alignItems: 'center', gap: 26, marginTop: 18, padding: '0 4px' }}>
           <span style={{ fontSize: 8.5, letterSpacing: '0.18em', color: '#334155', fontFamily: 'JetBrains Mono, monospace', flex: 'none' }}>RECOGNISED BY</span>
           {['Awwwards', 'CSS Design Awards', 'Google', 'Amazon Web Services', 'Upwork', 'UET Lahore'].map((n) => (
             <span key={n} style={{ fontSize: 12, fontWeight: 500, color: '#475569', letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>{n}</span>

@@ -22,9 +22,9 @@ export default function About({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="About" />}
 
-      <div style={{ padding: '28px 56px 0', display: 'flex', gap: 44, height: nav ? 618 : 692 }}>
+      <div className="m-pad m-stack" style={{ padding: '28px 56px 0', display: 'flex', gap: 44, height: nav ? 618 : 692 }}>
         {/* ---------------- left: portrait ---------------- */}
-        <div style={{ width: 386, flex: 'none' }}>
+        <div className="about-photo" style={{ width: 386, flex: 'none' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
             <span className="eyebrow" style={{ fontSize: 9.5 }}>02 — About</span>
             <span style={{ fontSize: 9.5, color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>PROFILE / 01</span>
@@ -39,7 +39,7 @@ export default function About({ nav = true }: { nav?: boolean }) {
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 10, color: '#cbd5e1', fontWeight: 600 }}>Open to select projects</div>
-                <div style={{ fontSize: 8.5, color: '#64748b', marginTop: 2 }}>Booking Q1 2026 · 2 slots left</div>
+                <div style={{ fontSize: 8.5, color: '#64748b', marginTop: 2 }}>Booking Q1 2027 · 2 slots left</div>
               </div>
               <div className="dot" />
             </div>
@@ -76,7 +76,7 @@ export default function About({ nav = true }: { nav?: boolean }) {
             thoughtful systems, and performance budgets that hold under real traffic.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, marginTop: 22 }}>
+          <div className="about-lower" style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, marginTop: 22 }}>
             {/* journey */}
             <div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
@@ -141,7 +141,7 @@ export default function About({ nav = true }: { nav?: boolean }) {
           </div>
 
           {/* profile info cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginTop: 20 }}>
+          <div className="profile-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginTop: 20 }}>
             {PROFILE.map((p) => {
               const I = p.icon
               return (
@@ -156,10 +156,10 @@ export default function About({ nav = true }: { nav?: boolean }) {
             })}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 18 }}>
+          <div className="about-actions" style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 18 }}>
             <Btn size="sm" icon={<Download size={13} />}>Download CV</Btn>
             <Btn size="sm" variant="ghost" icon={<ArrowUpRight size={13} />}>Let's talk</Btn>
-            <div style={{ marginLeft: 'auto', fontSize: 9.5, color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
+            <div className="about-quote" style={{ marginLeft: 'auto', fontSize: 9.5, color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
               “Simplicity is the ultimate sophistication.”
             </div>
           </div>

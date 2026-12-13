@@ -38,8 +38,8 @@ export default function Skills({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="Skills" />}
 
-      <div style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div className="m-pad" style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
+        <div className="m-head" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
             <div className="eyebrow">03 — Expertise</div>
             <h2 className="h2" style={{ marginTop: 13 }}>Skills &amp; Expertise</h2>
@@ -54,7 +54,7 @@ export default function Skills({ nav = true }: { nav?: boolean }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 26 }}>
+        <div className="skills-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 26 }}>
           {GROUPS.map((g, gi) => {
             const I = g.icon
             return (
@@ -70,13 +70,13 @@ export default function Skills({ nav = true }: { nav?: boolean }) {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12, paddingLeft: 48 }}>
+                <div className="skill-chips" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12, paddingLeft: 48 }}>
                   {g.skills.map((s) => (
                     <Chip key={s} style={{ height: 23, fontSize: 9.6 }}>{s}</Chip>
                   ))}
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 'auto', paddingTop: 10, paddingLeft: 48, fontSize: 9, color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
+                <div className="skill-meta" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 'auto', paddingTop: 10, paddingLeft: 48, fontSize: 9, color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
                   <span style={{ width: 4, height: 4, borderRadius: 9, background: 'rgba(96,165,250,.5)' }} />
                   {g.meta}
                   <ArrowUpRight size={10} style={{ marginLeft: 'auto', color: '#334155' }} />
@@ -86,10 +86,10 @@ export default function Skills({ nav = true }: { nav?: boolean }) {
           })}
         </div>
 
-        <div className="card" style={{ marginTop: 14, padding: '14px 20px', display: 'flex', alignItems: 'center', gap: 20 }}>
+        <div className="card skills-foot" style={{ marginTop: 14, padding: '14px 20px', display: 'flex', alignItems: 'center', gap: 20 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 'none' }}>
             <div style={{ fontSize: 11, fontWeight: 600, color: '#e2e8f0' }}>Professional competencies</div>
-            <div style={{ width: 1, height: 22, background: 'rgba(255,255,255,.09)' }} />
+            <div className="v-divider" style={{ width: 1, height: 22, background: 'rgba(255,255,255,.09)' }} />
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', flex: 1 }}>
             {SOFT.map((s) => {

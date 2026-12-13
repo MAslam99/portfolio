@@ -18,8 +18,8 @@ export function Testimonials({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="" />}
 
-      <div style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div className="m-pad" style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
+        <div className="m-head" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
             <div className="eyebrow">09 — Testimonials</div>
             <h2 className="h2" style={{ marginTop: 13 }}>What People Say</h2>
@@ -32,14 +32,14 @@ export function Testimonials({ nav = true }: { nav?: boolean }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1.02fr 1fr', gap: 14, marginTop: 24 }}>
+        <div className="test-grid" style={{ display: 'grid', gridTemplateColumns: '1.02fr 1fr', gap: 14, marginTop: 24 }}>
           {/* featured */}
-          <div className="card" style={{ padding: '24px 26px', height: 392, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+          <div className="card test-feature" style={{ padding: '24px 26px', height: 392, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
             <div style={{ position: 'absolute', right: -10, top: -24, opacity: 0.06 }}>
               <Quote size={190} strokeWidth={1} />
             </div>
             <Stars n={5} size={13} />
-            <div style={{ fontSize: 19, lineHeight: 1.55, color: '#e2e8f0', letterSpacing: '-0.02em', fontWeight: 400, marginTop: 'auto', marginBottom: 'auto' }}>
+            <div className="test-quote" style={{ fontSize: 19, lineHeight: 1.55, color: '#e2e8f0', letterSpacing: '-0.02em', fontWeight: 400, marginTop: 'auto', marginBottom: 'auto' }}>
               “Muhammad is the rare engineer who thinks like a product designer.
               He rebuilt our analytics platform in five months — and it's still the
               most trusted surface we ship. He raised the bar for the entire team.”
@@ -90,12 +90,12 @@ export function Testimonials({ nav = true }: { nav?: boolean }) {
           </div>
         </div>
 
-        <div className="card" style={{ marginTop: 16, height: 68, display: 'flex', alignItems: 'center', padding: '0 22px', gap: 24 }}>
+        <div className="card test-brands" style={{ marginTop: 16, height: 68, display: 'flex', alignItems: 'center', padding: '0 22px', gap: 24 }}>
           <div style={{ flex: 'none' }}>
             <div style={{ fontSize: 8.5, letterSpacing: '0.16em', color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>TRUSTED BY TEAMS AT</div>
             <div style={{ fontSize: 9.5, color: '#64748b', marginTop: 3 }}>Startups to enterprise, 4 continents</div>
           </div>
-          <div style={{ width: 1, height: 30, background: 'rgba(255,255,255,.08)' }} />
+          <div className="v-divider" style={{ width: 1, height: 30, background: 'rgba(255,255,255,.08)' }} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flex: 1 }}>
             {['NORTHWIND', 'LUMEN', 'ATLAS', 'ORBIT', 'CRAFTWORK'].map((n) => (
               <span key={n} style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', color: '#475569' }}>{n}</span>
@@ -138,8 +138,8 @@ export function Contact({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="Contact" />}
 
-      <div style={{ padding: '34px 56px 0', height: nav ? 618 : 692, display: 'flex', gap: 48 }}>
-        <div style={{ width: 560, flex: 'none' }}>
+      <div className="m-pad m-stack" style={{ padding: '34px 56px 0', height: nav ? 618 : 692, display: 'flex', gap: 48 }}>
+        <div className="contact-left" style={{ width: 560, flex: 'none' }}>
           <div className="eyebrow">10 — Contact</div>
           <h2 className="h2" style={{ marginTop: 14, fontSize: 42 }}>
             Let's Work
@@ -189,7 +189,7 @@ export function Contact({ nav = true }: { nav?: boolean }) {
         </div>
 
         {/* form */}
-        <div className="card" style={{ flex: 1, padding: '24px 26px', display: 'flex', flexDirection: 'column' }}>
+        <div className="card contact-form" style={{ flex: 1, padding: '24px 26px', display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
               <div style={{ fontSize: 14, fontWeight: 600, color: '#f1f5f9', letterSpacing: '-0.015em' }}>Send a message</div>
@@ -198,7 +198,7 @@ export function Contact({ nav = true }: { nav?: boolean }) {
             <Chip tone="soft" style={{ height: 22, fontSize: 8.5 }}>Avg. reply · 6h</Chip>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 20 }}>
+          <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 20 }}>
             <div>
               <div className="label" style={{ marginBottom: 6 }}>Full name</div>
               <div className="field">Jane Cooper</div>
@@ -253,26 +253,26 @@ export function Footer({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="" />}
 
-      <div style={{ padding: '30px 56px 0', height: nav ? 618 : 692, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 30, textAlign: 'center', fontSize: 132, fontWeight: 700, letterSpacing: '-0.055em', color: '#ffffff', opacity: 0.028, pointerEvents: 'none', whiteSpace: 'nowrap' }}>
+      <div className="footer-body" style={{ padding: '30px 56px 0', height: nav ? 618 : 692, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+        <div className="footer-watermark" style={{ position: 'absolute', left: 0, right: 0, bottom: 30, textAlign: 'center', fontSize: 132, fontWeight: 700, letterSpacing: '-0.055em', color: '#ffffff', opacity: 0.028, pointerEvents: 'none', whiteSpace: 'nowrap' }}>
           MUHAMMAD ASLAM
         </div>
         {/* CTA */}
-        <div className="card" style={{ padding: '26px 30px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'linear-gradient(120deg, rgba(96,165,250,.13), rgba(255,255,255,.02) 55%)', borderColor: 'rgba(96,165,250,.22)', position: 'relative', overflow: 'hidden' }}>
+        <div className="card footer-cta" style={{ padding: '26px 30px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'linear-gradient(120deg, rgba(96,165,250,.13), rgba(255,255,255,.02) 55%)', borderColor: 'rgba(96,165,250,.22)', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', right: -60, top: -90, width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, rgba(96,165,250,.18), transparent 65%)' }} />
           <div>
             <div style={{ fontSize: 9.5, letterSpacing: '0.18em', color: '#93c5fd', fontFamily: 'JetBrains Mono, monospace' }}>LET'S BUILD SOMETHING</div>
             <div style={{ fontSize: 27, fontWeight: 600, letterSpacing: '-0.035em', color: '#f8fafc', marginTop: 8 }}>Have a project in mind?</div>
             <div style={{ fontSize: 11, color: '#8b9bb4', marginTop: 5 }}>Currently booking projects for Q1 2027. Two slots remaining.</div>
           </div>
-          <div style={{ display: 'flex', gap: 10, position: 'relative' }}>
+          <div className="footer-cta-actions" style={{ display: 'flex', gap: 10, position: 'relative' }}>
             <a className="btn btn-primary btn-lg" href={`mailto:${CONTACT_EMAIL}?subject=Project%20enquiry`} style={{ color: '#08111f', textDecoration: 'none' }}>Start a conversation <ArrowUpRight size={14} /></a>
             <div className="btn btn-ghost btn-lg"><Download size={14} /> CV</div>
           </div>
         </div>
 
         {/* columns */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.55fr 1fr 1fr 1.1fr', gap: 36, marginTop: 32 }}>
+        <div className="footer-cols" style={{ display: 'grid', gridTemplateColumns: '1.55fr 1fr 1fr 1.1fr', gap: 36, marginTop: 32 }}>
           <div>
             <div className="logo">
               <div className="logo-mark" style={{ width: 38, height: 38 }}><span>MA.</span></div>
@@ -323,7 +323,7 @@ export function Footer({ nav = true }: { nav?: boolean }) {
         <div style={{ flex: 1 }} />
 
         <div className="divider" />
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 56 }}>
+        <div className="footer-legal" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 56 }}>
           <div style={{ fontSize: 9.5, color: '#475569' }}>© 2026 Muhammad Aslam. All rights reserved.</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 9.5, color: '#475569' }}>
             <span>Privacy</span>

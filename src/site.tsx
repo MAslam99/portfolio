@@ -51,15 +51,16 @@ function Site() {
   ]
 
   return (
-    <div style={{ background: '#070b14', minHeight: '100vh' }}>
+    <div className="site" style={{ background: '#070b14', minHeight: '100vh' }}>
       <div style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(7,11,20,.78)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(255,255,255,.06)' }}>
         <div style={{ maxWidth: 1440, margin: '0 auto' }}>
           <Nav active="Home" />
         </div>
       </div>
 
-      <div style={{ width: '100%', height: TOTAL * scale, overflow: 'hidden', position: 'relative' }}>
+      <div className="site-canvas-wrap" style={{ width: '100%', height: TOTAL * scale, overflow: 'hidden', position: 'relative' }}>
         <div
+          className="site-canvas"
           style={{
             width: 1440,
             transform: `scale(${scale})`,

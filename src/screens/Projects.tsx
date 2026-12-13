@@ -23,13 +23,13 @@ export default function Projects({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="Projects" />}
 
-      <div style={{ padding: '28px 56px 0', height: nav ? 618 : 692 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div className="m-pad" style={{ padding: '28px 56px 0', height: nav ? 618 : 692 }}>
+        <div className="m-head" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
             <div className="eyebrow">05 — Selected Work</div>
             <h2 className="h2" style={{ marginTop: 12 }}>Featured Projects</h2>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 4 }}>
+          <div className="filter-row" style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 4 }}>
             <div style={{ display: 'flex', gap: 4, padding: 4, borderRadius: 11, background: 'rgba(255,255,255,.03)', border: '1px solid rgba(255,255,255,.07)' }}>
               {FILTERS.map((f, i) => (
                 <div key={f} style={{
@@ -46,8 +46,8 @@ export default function Projects({ nav = true }: { nav?: boolean }) {
         </div>
 
         {/* featured */}
-        <div className="card" style={{ marginTop: 20, padding: 14, display: 'flex', gap: 22, height: 296 }}>
-          <div style={{ width: 742, flex: 'none', position: 'relative' }}>
+        <div className="card project-feature" style={{ marginTop: 20, padding: 14, display: 'flex', gap: 22, height: 296 }}>
+          <div className="project-shot" style={{ width: 742, flex: 'none', position: 'relative' }}>
             <div className="browser" style={{ height: '100%' }}>
               <div className="browser-bar">
                 <div className="browser-dot" style={{ background: '#f87171' }} />
@@ -107,9 +107,9 @@ export default function Projects({ nav = true }: { nav?: boolean }) {
         </div>
 
         {/* two cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 14 }}>
+        <div className="project-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 14 }}>
           {SMALL.map((p) => (
-            <div key={p.title} className="card" style={{ padding: 12, display: 'flex', gap: 14 }}>
+            <div key={p.title} className="card project-card" style={{ padding: 12, display: 'flex', gap: 14 }}>
               <div className="browser" style={{ width: 226, height: 122, flex: 'none' }}>
                 <div className="browser-bar" style={{ height: 20 }}>
                   <div className="browser-dot" style={{ background: '#f87171', width: 5, height: 5 }} />

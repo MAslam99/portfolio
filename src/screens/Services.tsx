@@ -38,8 +38,8 @@ export default function Services({ nav = true }: { nav?: boolean }) {
       <div className="grain" />
       {nav && <Nav active="" />}
 
-      <div style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div className="m-pad" style={{ padding: '30px 56px 0', height: nav ? 618 : 692 }}>
+        <div className="m-head" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
             <div className="eyebrow">04 — Services</div>
             <h2 className="h2" style={{ marginTop: 13 }}>What I Can Do For You</h2>
@@ -54,11 +54,11 @@ export default function Services({ nav = true }: { nav?: boolean }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginTop: 26 }}>
+        <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginTop: 26 }}>
           {SERVICES.map((s) => {
             const I = s.icon
             return (
-              <div key={s.n} className={'card' + (s.hot ? ' card-hover' : '')} style={{ padding: '20px 18px', minHeight: 292, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+              <div key={s.n} className={'card service-card' + (s.hot ? ' card-hover' : '')} style={{ padding: '20px 18px', minHeight: 292, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
                 {s.hot && <div style={{ position: 'absolute', top: 0, left: 18, right: 18, height: 1, background: 'linear-gradient(90deg, transparent, rgba(96,165,250,.8), transparent)' }} />}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <IconTile size={40}><I size={18} /></IconTile>
@@ -82,13 +82,13 @@ export default function Services({ nav = true }: { nav?: boolean }) {
           })}
         </div>
 
-        <div className="card" style={{ marginTop: 16, padding: '18px 22px', display: 'flex', alignItems: 'center', gap: 18 }}>
+        <div className="card process" style={{ marginTop: 16, padding: '18px 22px', display: 'flex', alignItems: 'center', gap: 18 }}>
           <div style={{ flex: 'none' }}>
             <div style={{ fontSize: 10, letterSpacing: '0.16em', color: '#64748b', fontFamily: 'JetBrains Mono, monospace' }}>HOW WE WORK</div>
             <div style={{ fontSize: 12, color: '#e2e8f0', fontWeight: 500, marginTop: 4 }}>A calm, predictable process</div>
           </div>
-          <div style={{ width: 1, height: 38, background: 'rgba(255,255,255,.08)' }} />
-          <div style={{ display: 'flex', flex: 1, alignItems: 'center' }}>
+          <div className="v-divider" style={{ width: 1, height: 38, background: 'rgba(255,255,255,.08)' }} />
+          <div className="steps" style={{ display: 'flex', flex: 1, alignItems: 'center' }}>
             {STEPS.map((s, i) => {
               const I = s.icon
               return (
@@ -103,7 +103,7 @@ export default function Services({ nav = true }: { nav?: boolean }) {
                     </div>
                   </div>
                   {i < STEPS.length - 1 && (
-                    <div style={{ flex: 1, height: 1, margin: '0 14px', background: 'linear-gradient(90deg, rgba(96,165,250,.35), rgba(255,255,255,.07))', position: 'relative' }}>
+                    <div className="step-line" style={{ flex: 1, height: 1, margin: '0 14px', background: 'linear-gradient(90deg, rgba(96,165,250,.35), rgba(255,255,255,.07))', position: 'relative' }}>
                       <div style={{ position: 'absolute', right: 0, top: -2, width: 5, height: 5, borderRadius: 9, background: 'rgba(96,165,250,.5)' }} />
                     </div>
                   )}

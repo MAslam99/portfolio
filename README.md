@@ -1,101 +1,145 @@
 # Muhammad Aslam — Portfolio
 
-Dark, premium portfolio for a Full-Stack Developer & UI/UX Designer.
-Built with **React 19 + TypeScript + Vite 8 + Tailwind CSS v4** (design tokens live in `src/index.css`).
+Dark, premium portfolio for a **Full-Stack Developer & AI Enthusiast**, built with
+**React 19 + TypeScript + Vite 8 + Tailwind CSS v4**. The visual language follows the
+supplied design system: deep navy surfaces, `#0A65FA` / `#2E90FF` accents, **Inter** for
+body copy and **Plus Jakarta Sans** for display type.
 
 ## What's inside
 
-| Page | What it is |
+| Entry | What it is |
 | --- | --- |
-| `index.html` | The one-page portfolio — hero, about, skills, services, projects, experience, achievements, testimonials, contact, footer. |
-| `showcase.html` | A 6400 × 3660 presentation board showing all 11 screens plus the design-system panel (used for case-study / Behance-style exports). |
+| `index.html` | The live one-page portfolio — sticky header, hero, about, skills, services, projects, case study, experience, achievements, testimonials, contact and footer. |
+| `showcase.html` | The **11-screen showcase board** (1536 × 1024 design canvas) with the page frames, numbered labels and the design-system sidebar. Intended for screenshots / Behance-style exports. |
+
+Both entries share the same screen components (`src/screens/*`), so the board and the
+site can never drift apart.
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173        → one-page site
-                     # http://localhost:5173/showcase.html → showcase board
+npm run dev            # http://localhost:5173            → one-page site
+                       # http://localhost:5173/showcase.html → showcase board
+npm run build
+npm run preview        # http://localhost:4173
 ```
 
-## Build & preview
+`vite.config.ts` uses `base: './'`, so `dist/` works from any sub-path (for example
+`https://<user>.github.io/portfolio/`).
+
+## The header
+
+The in-page header is the one from the reference screens — **not** the showcase strip:
+
+- `MA.` wordmark and Home / About / Skills / Projects / Experience / Contact links.
+- Blue **Download CV** pill on the right.
+- Scrollspy highlights the section currently in view.
+- Below 900 px the links collapse into a burger menu; the CV download stays available
+  inside the menu.
+
+The showcase strip (name, "Build • Innovate • Inspire", page count) exists only on
+`showcase.html`, matching the reference board.
+
+## CV
+
+`public/Muhammad-Aslam-CV.pdf` is a real, one-page A4 CV linked from every download
+button (`<a download>`). It is generated from HTML with the face cutout:
 
 ```bash
-npm run build
-npm run preview      # http://localhost:4173
+npm run cv             # → public/Muhammad-Aslam-CV.pdf (and .shots/cv-preview.png)
 ```
 
-`vite.config.ts` uses `base: './'`, so the generated `dist/` works from any
-sub-path (e.g. GitHub Pages at `/portfolio/`).
+Edit the content/style in `scripts/make-cv.mjs` and re-run the command.
+
+## Portrait assets
+
+The portrait uses the supplied DP (`Muhammad Aslam dp.WEBP`), background removed and
+trimmed:
+
+- `src/assets/aslam.png` — full transparent cutout (hero + about card).
+- `src/assets/aslam-face.png` — square head-and-shoulders crop (testimonial avatar + CV).
+
+Both are transparent PNGs, so the page gradients and glows show through.
 
 ## Responsive behaviour
 
-The screens are authored on a fixed 1440 px canvas — that is what makes the
-showcase board pixel-perfect. The one-page site behaves differently:
+- **≥ 901 px** — sections are authored on a 1440 px canvas and the site presents them
+  at natural width; the showcase frames scale by `frame.w / 1440`.
+- **≤ 900 px** — sections reflow: single-column hero with the portrait and tech badges
+  stacked, two-column stats, single-column cards, compact type scale and the burger
+  navigation. Verified at 390 px with **zero horizontal overflow**.
+- **showcase.html** is a fixed design canvas (1536 × 1024), meant for capture rather
+  than phone browsing.
 
-- **≥ 901 px** — the 1440 px canvas is scaled to fit the viewport (tablet and desktop).
-- **≤ 900 px** — the same screens reflow at natural width: stacked sections, a
-  two-column stat grid, single-column cards, a compact nav with a menu button,
-  and adjusted type scale. No horizontal scrolling.
+## Capture scripts
 
-The showcase board (`showcase.html`) is always rendered at its full 6400 × 3660 size
-and is intended for screenshots, not browsing on a phone.
-
-## Deploy to GitHub Pages
-
-A workflow is included at `.github/workflows/deploy.yml`. It builds the site and
-publishes `dist/` on every push to `main`.
-
-1. Push the repo to GitHub.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions** (one-time).
-3. The site goes live at `https://<user>.github.io/portfolio/`.
-
-No path configuration is needed because `base` is already relative.
-
-## Screenshots (optional)
-
-The capture scripts render `dist/` with `puppeteer-core` using the local Chrome
-at `C:/Program Files/Google/Chrome/Application/chrome.exe`:
+Requires local Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`
+(override targets in the scripts if yours differs).
 
 ```bash
 npm run build
-npm run shot:site     # → ../portfolio-site.png  (full one-page capture)
-npm run shot:board    # → ../portfolio-showcase.png
-npm run shot:frames   # → .shots/f01..f12.png     (per-screen crops)
+npm run shot:board     # → ../portfolio-showcase.png  (1536 × 1024 @ 3×)
+npm run shot:site      # → ../portfolio-site.png      (full 1440 px page)
+npm run shot:mobile    # → ../mobile-1..4.png         (390 px page)
+npm run shot:frames    # → .shots/f01..f11.png        (per-screen crops)
 ```
+
+Environment overrides: `SHOT_W`, `SHOT_H`, `SHOT_SCALE`, `SHOT_OUT` for `shot.mjs`;
+`SHOT_W` for `mobile-shot.mjs`.
 
 ## Project structure
 
 ```
 src/
-  Board.tsx            6400×3660 canvas, frame grid + labels
-  screens/             Home, About, Skills, Services, Projects, CaseStudy,
-                       Journey (Experience, Achievements), Social (Testimonials,
-                       Contact, Footer, DesignSystem)
-  ui.tsx               Nav, Chip, Btn, AppShot, Portrait
-  brand.tsx            Brand SVGs (lucide v1 dropped brand icons)
-  index.css            Design tokens (.screen, .card, .nav, .btn, .frame-shell)
-  site.tsx            One-page site entry (index.html)
-  showcase.tsx        Board entry (showcase.html)
-scripts/               serve.mjs, shot.mjs, site-shot.mjs, frames.mjs, measure*.mjs
+  site.tsx              One-page entry (index.html): sticky nav + 11 sections
+  showcase.tsx          Board entry (showcase.html)
+  Board.tsx             1536×1024 board: header, frames, design-system sidebar
+  layout.ts             Design heights + frame geometry for all 11 screens
+  screens/
+    Home.tsx            Hero, tech badges, stats
+    About.tsx           Portrait card, info bar, journey / goals
+    Skills.tsx          Six skill groups
+    Services.tsx        Four service cards
+    Projects.tsx        Featured project + filterable grid
+    CaseStudy.tsx       University Admission Portal case study
+    Journey.tsx         Experience timeline + Achievements/certificates
+    Social.tsx          Testimonials, Contact form, Footer, DesignSystem
+  ui.tsx                Nav, Wordmark, buttons, icons, screenshot mocks
+  techIcons.ts          Inline Simple Icons paths (React, Node, Figma, …)
+  index.css             Tokens, layout, all screen styles, responsive rules
+scripts/
+  make-cv.mjs           Builds the CV PDF
+  shot.mjs              Board screenshot (3×)
+  site-shot.mjs         Full desktop site screenshot
+  mobile-shot.mjs       390 px screenshot in chunks
+  frames.mjs            Per-frame crops from the board
+  serve.mjs             Tiny static server helper used by the capture scripts
+  fetch-icons.mjs       Regenerates src/techIcons.ts from Simple Icons metadata
+public/
+  Muhammad-Aslam-CV.pdf Downloadable CV
 ```
 
-Every screen is authored at a **1440 px** design width (Case Study 2880,
-Design System 1440) and scaled inside its frame, so text stays crisp on the board.
-The one-page site scales that same 1440 px canvas to the viewport width.
+## Deploy to GitHub Pages
+
+`.github/workflows/deploy.yml` builds the project and publishes `dist/` on every push
+to `main`.
+
+1. Push the repo to GitHub (`origin` is `https://github.com/MAslam99/portfolio.git`).
+2. In **Settings → Pages**, set **Source** to **GitHub Actions** (one-time).
+3. The site goes live at `https://maslam99.github.io/portfolio/`.
+
+No path configuration is needed because `base` is relative.
 
 ## Placeholder content
 
-This is a demo/portfolio template — the following are placeholders and should be
-replaced with real details before sharing widely:
+The design is final; these details should be replaced with real values before sharing
+widely:
 
-- **Email:** `hello@muhammadaslam.dev` · **Phone:** `+92 300 123 4567`
-  (set in `src/screens/Social.tsx` via `CONTACT_EMAIL` and the `tel:` link)
-- **Portrait & avatars:** Unsplash stock photos (`PORTRAIT` in `src/ui.tsx`)
-- **Project "screenshots":** hand-built HTML/CSS mocks (`AppShot` in `src/ui.tsx`)
-- **Company names, testimonials, awards:** fictional
-- **CV:** no PDF is bundled — the "Download CV" buttons are decorative
-
-External links currently point to the GitHub profile
-[`github.com/MAslam99`](https://github.com/MAslam99). LinkedIn, X and Dribbble
-icons have no URLs yet.
+- **Email:** `aslam@example.com` (About, Contact, Footer, `mailto:` form).
+- **Location:** Pakistan.
+- **Social links:** `github.com/MAslam99`, plus placeholder LinkedIn / X / YouTube URLs.
+- **Projects:** links point to the GitHub profile; previews are hand-built HTML/CSS
+  mocks (`AppShot` in `ui.tsx`).
+- **Company names, testimonials and certificates:** illustrative.
+- **Phone:** none is published on the site.

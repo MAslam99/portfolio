@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "shot:board": "node scripts/shot.mjs",
     "shot:site": "node scripts/site-shot.mjs",
-    "shot:frames": "node scripts/frames.mjs"
+    "shot:frames": "node scripts/frames.mjs",
+    "shot:mobile": "node scripts/mobile-shot.mjs",
+    "cv": "node scripts/make-cv.mjs"
   },
   "keywords": [],
   "author": "",

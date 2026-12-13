@@ -7,76 +7,65 @@ import About from './screens/About'
 import Skills from './screens/Skills'
 import Services from './screens/Services'
 import Projects from './screens/Projects'
+import CaseStudy from './screens/CaseStudy'
 import { Experience, Achievements } from './screens/Journey'
 import { Testimonials, Contact, Footer } from './screens/Social'
 
-const TOTAL = 700 + 720 * 9
+const SECTIONS = [
+  { id: 'home', nav: 'Home', el: <Home /> },
+  { id: 'about', nav: 'About', el: <About /> },
+  { id: 'skills', nav: 'Skills', el: <Skills /> },
+  { id: 'services', nav: 'Skills', el: <Services /> },
+  { id: 'projects', nav: 'Projects', el: <Projects /> },
+  { id: 'casestudy', nav: 'Projects', el: <CaseStudy /> },
+  { id: 'experience', nav: 'Experience', el: <Experience /> },
+  { id: 'achievements', nav: 'Experience', el: <Achievements /> },
+  { id: 'testimonials', nav: 'Home', el: <Testimonials /> },
+  { id: 'contact', nav: 'Contact', el: <Contact /> },
+  { id: 'footer', nav: 'Contact', el: <Footer /> },
+]
 
 function Site() {
-  const [scale, setScale] = useState(1)
-  const [offset, setOffset] = useState(0)
+  const [active, setActive] = useState('Home')
 
   useEffect(() => {
-    const fit = () => {
-      const s = Math.min(1, window.innerWidth / 1440)
-      setScale(s)
-      setOffset(Math.max(0, (window.innerWidth - 1440 * s) / 2))
+    const onScroll = () => {
+      const y = window.scrollY + 130
+      let current = 'Home'
+      for (const s of SECTIONS) {
+        const el = document.getElementById(s.id)
+        if (el && el.offsetTop <= y) current = s.nav
+      }
+      setActive(current)
     }
-    fit()
-    window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   // Sections mount after the browser's native hash jump, so replay deep links.
   useEffect(() => {
     const id = window.location.hash.slice(1)
     if (!id) return
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
-    const onHash = () => document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    const t = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start' })
+    }, 60)
+    return () => window.clearTimeout(t)
   }, [])
 
-  const sections = [
-    { id: 'home', el: <Home nav={false} /> },
-    { id: 'about', el: <About nav={false} /> },
-    { id: 'skills', el: <Skills nav={false} /> },
-    { id: 'services', el: <Services nav={false} /> },
-    { id: 'projects', el: <Projects nav={false} /> },
-    { id: 'experience', el: <Experience nav={false} /> },
-    { id: 'achievements', el: <Achievements nav={false} /> },
-    { id: 'testimonials', el: <Testimonials nav={false} /> },
-    { id: 'contact', el: <Contact nav={false} /> },
-    { id: 'footer', el: <Footer nav={false} /> },
-  ]
-
   return (
-    <div className="site" style={{ background: '#070b14', minHeight: '100vh' }}>
-      <div style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(7,11,20,.78)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(255,255,255,.06)' }}>
-        <div style={{ maxWidth: 1440, margin: '0 auto' }}>
-          <Nav active="Home" />
-        </div>
+    <div className="site">
+      <div className="site-header">
+        <Nav active={active} />
       </div>
 
-      <div className="site-canvas-wrap" style={{ width: '100%', height: TOTAL * scale, overflow: 'hidden', position: 'relative' }}>
-        <div
-          className="site-canvas"
-          style={{
-            width: 1440,
-            transform: `scale(${scale})`,
-            transformOrigin: 'top left',
-            position: 'absolute',
-            left: offset,
-            top: 0,
-          }}
-        >
-          {sections.map((s) => (
-            <div key={s.id} id={s.id} style={{ position: 'relative' }}>
-              {s.el}
-            </div>
-          ))}
-        </div>
-      </div>
+      <main className="site-main">
+        {SECTIONS.map((s) => (
+          <section key={s.id} id={s.id}>
+            {s.el}
+          </section>
+        ))}
+      </main>
     </div>
   )
 }

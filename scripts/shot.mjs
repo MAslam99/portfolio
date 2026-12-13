@@ -1,9 +1,9 @@
 import puppeteer from 'puppeteer-core'
 import { startServer } from './serve.mjs'
 
-const W = Number(process.env.SHOT_W || 6400)
-const H = Number(process.env.SHOT_H || 3660)
-const SCALE = Number(process.env.SHOT_SCALE || 1)
+const W = Number(process.env.SHOT_W || 1536)
+const H = Number(process.env.SHOT_H || 1024)
+const SCALE = Number(process.env.SHOT_SCALE || 3)
 const OUT = process.env.SHOT_OUT || '../portfolio-showcase.png'
 
 const srv = await startServer('dist', 4181)

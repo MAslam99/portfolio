@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { PAGE, type PageKey } from './layout'
+import { Nav } from './ui'
 import Home from './screens/Home'
 import About from './screens/About'
 import Skills from './screens/Skills'
@@ -8,41 +10,39 @@ import CaseStudy from './screens/CaseStudy'
 import { Experience, Achievements } from './screens/Journey'
 import { Testimonials, Contact, Footer, DesignSystem } from './screens/Social'
 
-const W = 6400
-const M = 100
-const COL = 1520
-const GAP = 40
-const ROW = 830
-const FRAME_H = 760
+const BODY: Record<PageKey, ReactNode> = {
+  home: <Home />,
+  about: <About />,
+  skills: <Skills />,
+  services: <Services />,
+  projects: <Projects />,
+  casestudy: <CaseStudy />,
+  experience: <Experience />,
+  achievements: <Achievements />,
+  testimonials: <Testimonials />,
+  contact: <Contact />,
+  footer: <Footer />,
+}
 
-const C1 = M
-const C2 = M + COL + GAP
-const C3 = M + (COL + GAP) * 2
-const C4 = M + (COL + GAP) * 3
-const R1 = 300
-const R2 = R1 + ROW
-const R3 = R2 + ROW
-const R4 = R3 + ROW
-
-function Frame({
-  x, y, w, h, designW, designH, num, label, tag, children,
-}: {
-  x: number; y: number; w: number; h?: number; designW: number; designH: number
-  num: string; label: string; tag: string; children: ReactNode
-}) {
-  const scale = w / designW
-  const height = h ?? Math.round(designH * scale)
+function Frame({ k }: { k: PageKey }) {
+  const p = PAGE[k]
+  const scale = p.frame.w / 1440
   return (
-    <div style={{ position: 'absolute', left: x, top: y, width: w }}>
-      <div className="frame-label" style={{ height: 26, marginBottom: 0, alignItems: 'flex-start' }}>
-        <span className="num">{num}</span>
-        <span>{label}</span>
-        <span className="line" style={{ marginTop: 7 }} />
-        <span style={{ color: '#3f4c63', fontSize: 10, letterSpacing: '0.12em', marginTop: 1 }}>{tag}</span>
-      </div>
-      <div className="frame-shell" style={{ height }}>
-        <div style={{ width: designW, height: designH, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
-          {children}
+    <div
+      style={{
+        position: 'absolute',
+        left: p.frame.x,
+        top: p.frame.y,
+        width: p.frame.w,
+        height: p.frame.h,
+        zIndex: 3,
+      }}
+    >
+      <div className="frame-label">{p.num} — {p.label}</div>
+      <div className="frame-shell" style={{ width: '100%', height: '100%' }}>
+        <div style={{ width: 1440, height: p.design, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
+          {k !== 'footer' && <Nav active={p.active} />}
+          {BODY[k]}
         </div>
       </div>
     </div>
@@ -51,117 +51,67 @@ function Frame({
 
 export default function Board() {
   return (
-    <div className="board" style={{ width: W }}>
-      {/* ---------------- header ---------------- */}
-      <div style={{ position: 'absolute', left: M, top: 74, width: W - M * 2, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <div
-            style={{
-              width: 68, height: 68, borderRadius: 19, display: 'grid', placeItems: 'center',
-              background: 'linear-gradient(155deg, rgba(96,165,250,.24), rgba(96,165,250,.05))',
-              border: '1px solid rgba(96,165,250,.36)',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,.16), 0 14px 40px -14px rgba(96,165,250,.6)',
-              fontSize: 23, fontWeight: 700, letterSpacing: '-0.05em', color: '#dbeafe',
-            }}
-          >
-            MA.
-          </div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-0.04em', color: '#f8fafc' }}>Muhammad Aslam</div>
-              <div style={{ height: 20, width: 1, background: 'rgba(255,255,255,.14)' }} />
-              <div style={{ fontSize: 13, color: '#93c5fd', letterSpacing: '0.02em' }}>Full-Stack Developer &amp; UI/UX Designer</div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
-              <div style={{ fontSize: 11, letterSpacing: '0.24em', color: '#64748b', fontFamily: 'JetBrains Mono, monospace' }}>
-                PORTFOLIO — DESIGN SYSTEM &amp; UI SHOWCASE
-              </div>
-              <div style={{ width: 5, height: 5, borderRadius: 9, background: '#60a5fa' }} />
-              <div style={{ fontSize: 11, letterSpacing: '0.16em', color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>LAHORE, PK</div>
-            </div>
-          </div>
+    <div className="board" style={{ width: 1536 }}>
+      {/* ---------------- showcase header ---------------- */}
+      <div
+        style={{
+          position: 'absolute', left: 0, top: 0, width: 1536, height: 84,
+          display: 'flex', alignItems: 'center', padding: '0 28px', gap: 22,
+          borderBottom: '1px solid rgba(126,175,255,.10)', zIndex: 8,
+          background: 'linear-gradient(180deg, rgba(7,16,30,.72), rgba(5,11,22,.4))',
+        }}
+      >
+        <div className="wordmark" style={{ fontSize: 44 }} aria-hidden>
+          <span className="wm-m">M</span><span className="wm-a">A.</span>
+        </div>
+        <div style={{ width: 1, height: 44, background: 'rgba(126,175,255,.22)' }} />
+        <div style={{ marginLeft: 4 }}>
+          <div style={{ fontSize: 27, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.1 }}>Muhammad Aslam</div>
+          <div style={{ fontSize: 14.5, color: '#a7b7cd', marginTop: 3 }}>Professional Portfolio</div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
-          {[
-            { k: 'SCREENS', v: '11 + system' },
-            { k: 'CANVAS', v: 'Desktop 1440' },
-            { k: 'VERSION', v: '1.0 · 2026' },
-          ].map((m) => (
-            <div key={m.k} style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(255,255,255,.08)', background: 'rgba(255,255,255,.025)', minWidth: 132 }}>
-              <div style={{ fontSize: 8.5, letterSpacing: '0.18em', color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>{m.k}</div>
-              <div style={{ fontSize: 12, color: '#cbd5e1', marginTop: 5, fontWeight: 500 }}>{m.v}</div>
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+          <span style={{ width: 90, height: 1, background: 'linear-gradient(90deg, transparent, rgba(126,175,255,.35))' }} />
+          <span style={{ fontSize: 12.5, letterSpacing: '0.34em', color: '#c9d7e9', fontWeight: 500 }}>
+            BUILD&nbsp;&nbsp;•&nbsp;&nbsp;INNOVATE&nbsp;&nbsp;•&nbsp;&nbsp;INSPIRE
+          </span>
+          <span style={{ width: 90, height: 1, background: 'linear-gradient(90deg, rgba(126,175,255,.35), transparent)' }} />
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div
+            style={{
+              width: 268, height: 52, borderRadius: 999, padding: '0 20px',
+              display: 'flex', flexDirection: 'column', justifyContent: 'center',
+              border: '1px solid rgba(126,175,255,.22)', background: 'rgba(10,22,40,.6)',
+            }}
+          >
+            <div style={{ fontSize: 12.5, fontWeight: 600, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>Premium UI/UX Design Showcase</div>
+            <div style={{ fontSize: 9.5, color: '#9fb0c7', marginTop: 3, whiteSpace: 'nowrap' }}>A Modern &amp; Professional Portfolio Website</div>
+          </div>
+          <div
+            style={{
+              width: 208, height: 52, borderRadius: 999, padding: '0 18px',
+              display: 'flex', alignItems: 'center', gap: 12,
+              background: 'linear-gradient(180deg,#4aa6ff,#1b79f2)',
+              boxShadow: '0 14px 30px -14px rgba(45,145,255,.9), inset 0 1px 0 rgba(255,255,255,.35)',
+            }}
+          >
+            <span style={{ fontSize: 17, fontWeight: 700, letterSpacing: '-0.08em' }}>&lt;/&gt;</span>
+            <div>
+              <div style={{ fontSize: 12.5, fontWeight: 600, lineHeight: 1.2 }}>11 Complete Pages</div>
+              <div style={{ fontSize: 10, opacity: 0.85, marginTop: 2 }}>Design System</div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
 
-      <div style={{ position: 'absolute', left: M, top: 200, width: W - M * 2, height: 1, background: 'linear-gradient(90deg, rgba(96,165,250,.5), rgba(255,255,255,.08) 45%, transparent)' }} />
-      <div style={{ position: 'absolute', left: M, top: 200, width: 90, height: 1, background: '#60a5fa', boxShadow: '0 0 18px 1px rgba(96,165,250,.7)' }} />
+      {/* ---------------- frames ---------------- */}
+      {(Object.keys(PAGE) as PageKey[]).map((k) => <Frame key={k} k={k} />)}
 
-      {/* ---------------- row 1 ---------------- */}
-      <Frame x={C1} y={R1} w={COL * 2 + GAP} designW={1440} designH={743} num="01" label="Home" tag="HERO · LANDING">
-        <Home />
-      </Frame>
-
-      <Frame x={C3} y={R1} w={COL} designW={1440} designH={720} num="02" label="About" tag="PROFILE · STORY">
-        <About />
-      </Frame>
-
-      <Frame x={C4} y={R1} w={COL} designW={1440} designH={720} num="03" label="Skills" tag="EXPERTISE">
-        <Skills />
-      </Frame>
-
-      {/* ---------------- row 2 ---------------- */}
-      <Frame x={C3} y={R2} w={COL} designW={1440} designH={720} num="04" label="Services" tag="OFFERINGS">
-        <Services />
-      </Frame>
-
-      <Frame x={C4} y={R2} w={COL} designW={1440} designH={720} num="05" label="Projects" tag="SELECTED WORK">
-        <Projects />
-      </Frame>
-
-      {/* ---------------- row 3 ---------------- */}
-      <Frame x={C1} y={R3} w={COL * 2 + GAP} designW={2880} designH={711} num="06" label="Case Study" tag="PROJECT DETAIL">
-        <CaseStudy />
-      </Frame>
-
-      <Frame x={C3} y={R3} w={COL} designW={1440} designH={720} num="07" label="Experience" tag="TIMELINE · CV">
-        <Experience />
-      </Frame>
-
-      <Frame x={C4} y={R3} w={COL} designW={1440} designH={720} num="08" label="Achievements" tag="AWARDS · CERTS">
-        <Achievements />
-      </Frame>
-
-      {/* ---------------- row 4 ---------------- */}
-      <Frame x={C1} y={R4} w={COL} designW={1440} designH={720} num="09" label="Testimonials" tag="SOCIAL PROOF">
-        <Testimonials />
-      </Frame>
-
-      <Frame x={C2} y={R4} w={COL} designW={1440} designH={720} num="10" label="Contact" tag="ENQUIRY">
-        <Contact />
-      </Frame>
-
-      <Frame x={C3} y={R4} w={COL} designW={1440} designH={720} num="11" label="Footer" tag="CLOSING">
-        <Footer />
-      </Frame>
-
-      <Frame x={C4} y={R4} w={COL} designW={1440} designH={720} num="12" label="Design System" tag="FOUNDATIONS">
+      {/* ---------------- design system ---------------- */}
+      <div style={{ position: 'absolute', left: 1424, top: 84, zIndex: 4 }}>
         <DesignSystem />
-      </Frame>
-
-      {/* ---------------- footer strip ---------------- */}
-      <div style={{ position: 'absolute', left: M, top: 3620, width: W - M * 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ fontSize: 11.5, letterSpacing: '0.22em', color: '#3f4c63', fontFamily: 'JetBrains Mono, monospace' }}>
-          © 2026 MUHAMMAD ASLAM · DESIGN SYSTEM v1.0
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 26, fontSize: 11.5, letterSpacing: '0.18em', color: '#3f4c63', fontFamily: 'JetBrains Mono, monospace' }}>
-          <span>DARK PREMIUM</span>
-          <span>INTER · 8PT GRID</span>
-          <span>#60A5FA</span>
-          <span style={{ color: '#475569' }}>11 SCREENS</span>
-        </div>
       </div>
     </div>
   )

@@ -1,68 +1,53 @@
 import { useState } from 'react'
-import type { ReactNode, CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import {
-  ArrowRight, ArrowUpRight, Download,
-  Mail, MapPin, Phone, ExternalLink, Star, Code2, Layers, Palette, Rocket,
-  ShieldCheck, Zap, Database, Cloud, PenTool, Search, Gauge, Award,
-  Trophy, BadgeCheck, Quote, Send, ArrowUp, Globe, Check, Sparkles, Boxes,
-  Cpu, Terminal, GitBranch, Monitor, Accessibility, Users, Compass,
-  Menu, X,
+  ArrowRight, ArrowUpRight, Download, Mail, MapPin, Menu, X, Check,
+  Monitor, Briefcase, Trophy, Star, GraduationCap, Send, ChevronLeft,
+  ChevronRight, ArrowLeft, Code2, Sparkles, Rocket, Lock, Database,
+  Server, Bot, Boxes, Cloud, Cpu, Palette, Layers,
 } from 'lucide-react'
-import { Github, Linkedin, Twitter, Dribbble, Figma } from './brand'
+import { TECH } from './techIcons'
 
-export const ACCENT = '#60A5FA'
+export const CV_URL = './Muhammad-Aslam-CV.pdf'
 
 /* ------------------------------------------------------------------ */
-/*  LOGO                                                               */
+/*  WORDMARK                                                           */
 /* ------------------------------------------------------------------ */
-export function Logo({ size = 36, showWord = true, word = 'Muhammad Aslam' }: { size?: number; showWord?: boolean; word?: string }) {
+export function Wordmark({ size = 33, href = '#home', style }: { size?: number; href?: string; style?: CSSProperties }) {
   return (
-    <div className="logo">
-      <div className="logo-mark" style={{ width: size, height: size, borderRadius: size * 0.3, fontSize: size * 0.39 }}>
-        <span>MA.</span>
-      </div>
-      {showWord && (
-        <div style={{ lineHeight: 1.1 }}>
-          <div style={{ fontSize: 12.5, fontWeight: 600, color: '#f1f5f9', letterSpacing: '-0.01em' }}>{word}</div>
-          <div style={{ fontSize: 8.5, letterSpacing: '0.16em', color: '#64748b', fontFamily: 'JetBrains Mono, monospace', marginTop: 3 }}>
-            PORTFOLIO
-          </div>
-        </div>
-      )}
-    </div>
+    <a href={href} className="wordmark" style={{ fontSize: size, textDecoration: 'none', ...style }} aria-label="Muhammad Aslam — home">
+      <span className="wm-m">M</span><span className="wm-a">A.</span>
+    </a>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/*  NAV                                                                */
+/*  NAV — exact header from the reference pages                        */
 /* ------------------------------------------------------------------ */
 const LINKS = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact']
 
-export function Nav({ active = 'Home', cta = true }: { active?: string; cta?: boolean }) {
+export function Nav({ active = 'Home', links = LINKS }: { active?: string; links?: string[] }) {
   const [open, setOpen] = useState(false)
   return (
-    <nav className="nav">
-      <Logo />
-      <div className="nav-links">
-        {LINKS.map((l) => (
-          <a key={l} className={'nav-link' + (l === active ? ' active' : '')} href={'#' + l.toLowerCase()}>{l}</a>
-        ))}
+    <header className="nav">
+      <div className="nav-left">
+        <Wordmark />
+        <nav className="nav-links" aria-label="Primary">
+          {links.map((l) => (
+            <a
+              key={l}
+              className={'nav-link' + (l === active ? ' active' : '')}
+              href={'#' + l.toLowerCase()}
+            >
+              {l}
+            </a>
+          ))}
+        </nav>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        {cta && (
-          <div className="btn btn-ghost btn-sm">
-            <Download size={13} strokeWidth={2} /> Download CV
-          </div>
-        )}
-        <a
-          className="social-link"
-          href="https://github.com/MAslam99"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub profile"
-          style={{ width: 32, height: 32, borderRadius: 9, border: '1px solid rgba(255,255,255,.1)', display: 'grid', placeItems: 'center', color: '#94a3b8' }}
-        >
-          <Github size={14} />
+
+      <div className="nav-cta">
+        <a className="btn btn-primary btn-sm" href={CV_URL} download="Muhammad-Aslam-CV.pdf">
+          Download CV <Download size={14} strokeWidth={2.2} />
         </a>
         <button
           type="button"
@@ -71,13 +56,13 @@ export function Nav({ active = 'Home', cta = true }: { active?: string; cta?: bo
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={16} /> : <Menu size={16} />}
+          {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
 
       {open && (
         <div className="nav-menu">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <a
               key={l}
               className={l === active ? 'active' : undefined}
@@ -87,212 +72,287 @@ export function Nav({ active = 'Home', cta = true }: { active?: string; cta?: bo
               {l}
             </a>
           ))}
+          <a href={CV_URL} download="Muhammad-Aslam-CV.pdf" onClick={() => setOpen(false)} style={{ color: '#5eb2ff' }}>
+            Download CV
+          </a>
         </div>
       )}
-    </nav>
+    </header>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/*  SMALL PARTS                                                        */
+/*  BUTTON                                                             */
 /* ------------------------------------------------------------------ */
-export function Chip({ children, tone = 'default', style }: { children: ReactNode; tone?: 'default' | 'accent' | 'soft'; style?: CSSProperties }) {
-  return <span className={'chip' + (tone === 'accent' ? ' chip-accent' : tone === 'soft' ? ' chip-soft' : '')} style={style}>{children}</span>
+export function Btn({
+  children, href, variant = 'primary', size = 'md', block = false, icon, style, onClick, type,
+}: {
+  children: ReactNode
+  href?: string
+  variant?: 'primary' | 'outline'
+  size?: 'sm' | 'md'
+  block?: boolean
+  icon?: ReactNode
+  style?: CSSProperties
+  onClick?: () => void
+  type?: 'button' | 'submit'
+}) {
+  const cls = `btn btn-${variant}${size === 'sm' ? ' btn-sm' : ''}${block ? ' btn-block' : ''}`
+  if (href) {
+    return <a className={cls} style={style} href={href}>{children}{icon}</a>
+  }
+  return (
+    <button className={cls} style={style} onClick={onClick} type={type ?? 'button'}>
+      {children}{icon}
+    </button>
+  )
 }
 
-export function IconTile({ children, size = 38, neutral = false }: { children: ReactNode; size?: number; neutral?: boolean }) {
+/* ------------------------------------------------------------------ */
+/*  BRAND + TECH ICONS                                                 */
+/* ------------------------------------------------------------------ */
+export function BrandIcon({ name, size = 18, color }: { name: string; size?: number; color?: string }) {
+  const t = TECH[name]
+  if (!t) return null
   return (
-    <div className={'icon-tile' + (neutral ? ' neutral' : '')} style={{ width: size, height: size, borderRadius: size * 0.29 }}>
-      {children}
+    <svg width={size} height={size} viewBox="0 0 24 24" role="img" aria-label={t.label} style={{ color: color ?? t.color, flex: 'none' }}>
+      <path d={t.d} fill="currentColor" />
+    </svg>
+  )
+}
+
+export function TechIcon({ name, size = 40 }: { name: string; size?: number }) {
+  if (name === 'typescript') {
+    return <span className="ts-tile" style={{ width: size, height: size, fontSize: size * 0.42 }}>TS</span>
+  }
+  if (name === 'csharp') {
+    return <span className="csharp-tile" style={{ width: size, height: size, fontSize: size * 0.38 }}>C#</span>
+  }
+  if (name === 'vscode') {
+    return (
+      <span style={{ width: size, height: size, display: 'grid', placeItems: 'center', color: '#2f9cf4' }}>
+        <Code2 size={size * 0.9} strokeWidth={1.7} />
+      </span>
+    )
+  }
+  if (name === 'nextdotjs') {
+    return (
+      <span className="next-tile" style={{ width: size, height: size }}>
+        <BrandIcon name="nextdotjs" size={size * 0.72} />
+      </span>
+    )
+  }
+  if (name === 'express') {
+    return (
+      <span className="express-tile" style={{ width: size, height: size, fontSize: size * 0.46 }}>ex</span>
+    )
+  }
+  return <BrandIcon name={name} size={size} />
+}
+
+/* ------------------------------------------------------------------ */
+/*  MISC                                                               */
+/* ------------------------------------------------------------------ */
+export function DotsDeco({ style }: { style?: CSSProperties }) {
+  return (
+    <div className="dots-deco" style={style} aria-hidden>
+      {Array.from({ length: 44 }).map((_, i) => <i key={i} />)}
     </div>
   )
 }
 
-export function SectionHead({
-  eyebrow, title, sub, right, style,
-}: { eyebrow: string; title: string; sub?: string; right?: ReactNode; style?: CSSProperties }) {
+export function Stars({ n = 5, size = 17 }: { n?: number; size?: number }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', ...style }}>
-      <div>
-        <div className="eyebrow">{eyebrow}</div>
-        <h2 className="h2" style={{ marginTop: 14 }}>{title}</h2>
-        {sub && <p className="body" style={{ marginTop: 10, maxWidth: 470, fontSize: 12.5 }}>{sub}</p>}
-      </div>
-      {right}
-    </div>
-  )
-}
-
-export function Stars({ n = 5, size = 11 }: { n?: number; size?: number }) {
-  return (
-    <div style={{ display: 'flex', gap: 2 }}>
+    <div style={{ display: 'flex', gap: 3 }} aria-label={`${n} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={size} strokeWidth={0} fill={i < n ? '#fbbf24' : 'rgba(255,255,255,.14)'} />
+        <Star key={i} size={size} strokeWidth={0} fill={i < n ? '#f5a623' : 'rgba(255,255,255,.16)'} />
       ))}
     </div>
   )
 }
 
-export function Btn({
-  children, variant = 'primary', size = 'md', icon, style, href,
-}: { children: ReactNode; variant?: 'primary' | 'ghost' | 'outline'; size?: 'sm' | 'md' | 'lg'; icon?: ReactNode; style?: CSSProperties; href?: string }) {
-  const cls = `btn btn-${variant}${size === 'sm' ? ' btn-sm' : size === 'lg' ? ' btn-lg' : ''}`
-  if (href) {
-    return <a className={cls} style={style} href={href}>{children}{icon}</a>
-  }
-  return (
-    <div className={cls} style={style}>
-      {children}
-      {icon}
-    </div>
-  )
+export const ICONS = {
+  ArrowRight, ArrowUpRight, ArrowLeft, Download, Mail, MapPin, Check, Monitor,
+  Briefcase, Trophy, Star, GraduationCap, Send, ChevronLeft, ChevronRight,
+  Code2, Sparkles, Rocket, Lock, Database, Server, Bot, Boxes, Cloud, Cpu, Palette, Layers,
 }
 
 /* ------------------------------------------------------------------ */
-/*  APP SCREENSHOT MOCKS                                               */
+/*  PROJECT SCREENSHOT MOCKS                                           */
 /* ------------------------------------------------------------------ */
-type Shot = 'analytics' | 'commerce' | 'health' | 'design' | 'fintech' | 'studio'
+type ShotKind = 'admission' | 'land' | 'board' | 'chat' | 'shop'
 
-const shotAccent: Record<Shot, string> = {
-  analytics: '#60a5fa',
-  commerce: '#a78bfa',
-  health: '#34d399',
-  design: '#f472b6',
-  fintech: '#38bdf8',
-  studio: '#fbbf24',
+function MiniRow({ w = '60%', h = 5, o = 0.35, dark = false }: { w?: string | number; h?: number; o?: number; dark?: boolean }) {
+  return <div style={{ width: w, height: h, borderRadius: 99, background: dark ? `rgba(15,23,42,${o})` : `rgba(255,255,255,${o})` }} />
 }
 
-export function AppShot({ kind = 'analytics', scale = 8, style }: { kind?: Shot; scale?: number; style?: CSSProperties }) {
-  const a = shotAccent[kind]
-  return (
-    <div className="appshot" style={{ fontSize: scale, ...style }}>
-      {/* sidebar */}
-      <div className="aside">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6em', marginBottom: '0.4em' }}>
-          <div style={{ width: '1.9em', height: '1.9em', borderRadius: '0.6em', background: `linear-gradient(150deg, ${a}, ${a}55)`, opacity: 0.9 }} />
-          <div className="bar" style={{ width: '3.6em', height: '0.45em' }} />
-        </div>
-        {['Overview', 'Reports', 'Customers', 'Products', 'Settings'].map((_, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.55em', opacity: i === 0 ? 1 : 0.45 }}>
-            <div style={{ width: '0.85em', height: '0.85em', borderRadius: '0.25em', background: i === 0 ? a : 'rgba(255,255,255,.25)' }} />
-            <div className="bar" style={{ width: `${3.2 + (i % 3) * 0.5}em`, height: '0.4em', background: i === 0 ? 'rgba(255,255,255,.28)' : undefined }} />
+export function Shot({ kind = 'admission', small = false }: { kind?: ShotKind; small?: boolean }) {
+  const s = small ? 0.72 : 1
+  if (kind === 'admission') {
+    return (
+      <div className="shot" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+        <div className="mockbar"><i /><i /><i /><span className="url" /></div>
+        <div style={{ flex: 1, display: 'flex', background: '#f5f8fc', minHeight: 0 }}>
+          <div style={{ width: `${22 * s}%`, background: '#fff', borderRight: '1px solid #e6edf7', padding: `${8 * s}px ${7 * s}px`, display: 'flex', flexDirection: 'column', gap: 9 * s }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5 * s }}>
+              <div style={{ width: 12 * s, height: 12 * s, borderRadius: 4, background: '#2f6fd0' }} />
+              <MiniRow w="55%" h={5 * s} dark o={0.7} />
+            </div>
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 5 * s, opacity: i === 2 ? 1 : 0.55 }}>
+                <div style={{ width: 7 * s, height: 7 * s, borderRadius: 2, background: i === 2 ? '#2f6fd0' : '#93a6c4' }} />
+                <MiniRow w={`${44 + (i % 3) * 8}%`} h={4 * s} dark o={0.5} />
+              </div>
+            ))}
+            <div style={{ marginTop: 'auto', height: 14 * s, borderRadius: 4, background: '#e4524d', opacity: 0.85 }} />
           </div>
-        ))}
-        <div style={{ flex: 1 }} />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55em', opacity: 0.6 }}>
-          <div style={{ width: '1.5em', height: '1.5em', borderRadius: '99em', background: 'rgba(255,255,255,.15)' }} />
-          <div style={{ display: 'grid', gap: '0.25em' }}>
-            <div className="bar" style={{ width: '2.6em', height: '0.32em' }} />
-            <div className="bar" style={{ width: '1.7em', height: '0.28em', opacity: 0.5 }} />
+          <div style={{ flex: 1, padding: `${9 * s}px ${11 * s}px`, display: 'flex', flexDirection: 'column', gap: 8 * s, minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <MiniRow w="26%" h={6 * s} dark o={0.75} />
+              <div style={{ display: 'flex', gap: 4 * s }}>
+                <div style={{ width: 44 * s, height: 12 * s, borderRadius: 4, background: '#fff', border: '1px solid #e1e9f5' }} />
+                <div style={{ width: 30 * s, height: 12 * s, borderRadius: 4, background: '#2f6fd0' }} />
+              </div>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 * s }}>
+              {[0, 1, 2].map((i) => (
+                <div key={i} style={{ background: '#fff', border: '1px solid #e7eef8', borderRadius: 5, padding: 7 * s, display: 'grid', gap: 4 * s }}>
+                  <MiniRow w="55%" h={3.5 * s} dark o={0.3} />
+                  <MiniRow w="70%" h={5 * s} dark o={0.7} />
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 6 * s, flex: 1, minHeight: 0 }}>
+              <div style={{ background: '#fff', border: '1px solid #e7eef8', borderRadius: 5, padding: 7 * s, display: 'grid', gap: 5 * s, alignContent: 'start' }}>
+                <MiniRow w="40%" h={4 * s} dark o={0.45} />
+                {[0, 1, 2].map((i) => (
+                  <div key={i} style={{ display: 'flex', gap: 5 * s, alignItems: 'center', padding: `${3 * s}px 0`, borderTop: i ? '1px solid #eef3fa' : 'none' }}>
+                    <div style={{ width: 10 * s, height: 10 * s, borderRadius: 99, background: i === 0 ? '#7bc47f' : '#dfe8f5' }} />
+                    <MiniRow w={`${52 + i * 7}%`} h={3.5 * s} dark o={0.4} />
+                  </div>
+                ))}
+              </div>
+              <div style={{ background: '#fff', border: '1px solid #e7eef8', borderRadius: 5, padding: 7 * s, display: 'flex', flexDirection: 'column', gap: 5 * s }}>
+                <MiniRow w="50%" h={4 * s} dark o={0.45} />
+                <div style={{ flex: 1, display: 'flex', alignItems: 'flex-end', gap: 3 * s }}>
+                  {[40, 66, 52, 80, 60, 92].map((h, i) => (
+                    <div key={i} style={{ flex: 1, height: `${h}%`, borderRadius: 2, background: i > 3 ? '#2f6fd0' : '#c9dbf3' }} />
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    )
+  }
 
-      {/* main */}
-      <div className="main">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'grid', gap: '0.4em' }}>
-            <div style={{ fontSize: '1.15em', fontWeight: 600, color: '#f1f5f9' }}>{kind === 'commerce' ? 'Orders' : kind === 'health' ? 'Patient overview' : kind === 'design' ? 'Component library' : kind === 'fintech' ? 'Cash flow' : kind === 'studio' ? 'Client projects' : 'Performance'}</div>
-            <div className="bar" style={{ width: '9em', height: '0.34em', opacity: 0.4 }} />
+  if (kind === 'land') {
+    return (
+      <div className="shot" style={{ height: '100%', background: '#f7f8fb' }}>
+        <div className="mockbar" style={{ background: 'linear-gradient(90deg,#b0212a,#e04a3a)' }}><i /><i /><i /><span className="url" /></div>
+        <div style={{ padding: 10 * s, display: 'grid', gap: 7 * s }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <MiniRow w="30%" h={6 * s} dark o={0.7} />
+            <div style={{ width: 34 * s, height: 11 * s, borderRadius: 3, background: '#d33a3a' }} />
           </div>
-          <div style={{ display: 'flex', gap: '0.5em', alignItems: 'center' }}>
-            <div style={{ padding: '0.4em 0.8em', borderRadius: '0.5em', border: '1px solid rgba(255,255,255,.12)', fontSize: '0.72em', color: '#94a3b8' }}>Last 30 days</div>
-            <div style={{ width: '5em', height: '1.9em', borderRadius: '0.5em', background: a, opacity: 0.85 }} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 7 * s }}>
+            {[0, 1].map((i) => (
+              <div key={i} style={{ background: '#fff', border: '1px solid #e8ebf2', borderRadius: 5, padding: 7 * s, display: 'grid', gap: 5 * s }}>
+                <MiniRow w="45%" h={4 * s} dark o={0.4} />
+                <div style={{ height: 40 * s, borderRadius: 4, background: i ? 'linear-gradient(135deg,#dff0e2,#b9e2c1)' : 'linear-gradient(135deg,#e8eefb,#c9d9f5)' }} />
+              </div>
+            ))}
+          </div>
+          <div style={{ display: 'flex', gap: 6 * s }}>
+            {[0, 1, 2].map((i) => (
+              <div key={i} style={{ flex: 1, height: 30 * s, borderRadius: 4, background: i === 1 ? '#fde8e0' : '#fff', border: '1px solid #e8ebf2' }} />
+            ))}
           </div>
         </div>
+      </div>
+    )
+  }
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.8em' }}>
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="tile" style={{ padding: '0.8em 0.9em', display: 'grid', gap: '0.5em' }}>
-              <div className="bar" style={{ width: '4.2em', height: '0.32em', opacity: 0.4 }} />
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4em' }}>
-                <div style={{ fontSize: '1.55em', fontWeight: 600, color: '#f8fafc', letterSpacing: '-0.02em' }}>
-                  {['$48.2k', '12,480', '4.8%'][i]}
+  if (kind === 'board') {
+    return (
+      <div className="shot" style={{ height: '100%', background: '#fff' }}>
+        <div className="mockbar" style={{ background: 'linear-gradient(90deg,#3b2f6b,#6a4bb5)' }}><i /><i /><i /><span className="url" /></div>
+        <div style={{ padding: 9 * s, display: 'flex', gap: 7 * s }}>
+          {[0, 1, 2].map((c) => (
+            <div key={c} style={{ flex: 1, background: '#f4f6fa', borderRadius: 5, padding: 6 * s, display: 'grid', gap: 5 * s, alignContent: 'start' }}>
+              <MiniRow w="50%" h={4 * s} dark o={0.4} />
+              {[0, 1, 2].map((i) => (
+                <div key={i} style={{ background: '#fff', borderRadius: 4, padding: 5 * s, display: 'grid', gap: 4 * s, border: '1px solid #e9edf4' }}>
+                  <MiniRow w={`${60 + (i % 2) * 20}%`} h={3.5 * s} dark o={0.45} />
+                  <div style={{ display: 'flex', gap: 3 * s }}>
+                    <div style={{ width: 7 * s, height: 7 * s, borderRadius: 99, background: ['#6a4bb5', '#4a9ee8', '#e8a94a'][c] }} />
+                    <MiniRow w="30%" h={3 * s} dark o={0.25} />
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.62em', color: '#34d399', background: 'rgba(52,211,153,.1)', padding: '0.15em 0.4em', borderRadius: '0.3em' }}>+{['18.2', '9.4', '2.1'][i]}%</div>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '0.22em', height: '1.6em' }}>
-                {[38, 55, 44, 68, 52, 78, 64, 88, 72, 96, 84, 100].map((h, j) => (
-                  <div key={j} style={{ flex: 1, height: `${h}%`, borderRadius: '0.15em', background: j > 8 ? a : 'rgba(255,255,255,.1)' }} />
-                ))}
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  if (kind === 'chat') {
+    return (
+      <div className="shot" style={{ height: '100%', display: 'flex' }}>
+        <div style={{ width: '34%', background: '#0e2a52', padding: 8 * s, display: 'grid', gap: 7 * s, alignContent: 'start' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5 * s }}>
+            <div style={{ width: 12 * s, height: 12 * s, borderRadius: 99, background: '#4aa6ff' }} />
+            <MiniRow w="55%" h={4 * s} o={0.65} />
+          </div>
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} style={{ display: 'flex', gap: 5 * s, alignItems: 'center', opacity: i === 0 ? 1 : 0.65 }}>
+              <div style={{ width: 11 * s, height: 11 * s, borderRadius: 99, background: ['#7bd0ff', '#9d8cff', '#63d6a8', '#f3b45e'][i] }} />
+              <div style={{ display: 'grid', gap: 3 * s, flex: 1 }}>
+                <MiniRow w="60%" h={3.5 * s} o={0.55} />
+                <MiniRow w="40%" h={3 * s} o={0.3} />
               </div>
             </div>
           ))}
         </div>
+        <div style={{ flex: 1, background: '#f7f9fd', padding: 8 * s, display: 'flex', flexDirection: 'column', gap: 6 * s }}>
+          <div style={{ background: '#fff', border: '1px solid #e7ecf5', borderRadius: 6, padding: 6 * s }}>
+            <MiniRow w="45%" h={4 * s} dark o={0.5} />
+          </div>
+          <div style={{ display: 'grid', gap: 5 * s }}>
+            <div style={{ alignSelf: 'flex-start', width: '62%', background: '#e9eff9', borderRadius: 8, padding: 6 * s }}><MiniRow w="80%" h={3.5 * s} dark o={0.4} /></div>
+            <div style={{ alignSelf: 'flex-end', width: '54%', background: '#2f6fd0', borderRadius: 8, padding: 6 * s }}><MiniRow w="75%" h={3.5 * s} o={0.7} /></div>
+            <div style={{ alignSelf: 'flex-start', width: '48%', background: '#e9eff9', borderRadius: 8, padding: 6 * s }}><MiniRow w="65%" h={3.5 * s} dark o={0.4} /></div>
+          </div>
+          <div style={{ marginTop: 'auto', height: 16 * s, borderRadius: 99, border: '1px solid #dbe5f4', background: '#fff' }} />
+        </div>
+      </div>
+    )
+  }
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1.75fr 1fr', gap: '0.8em', flex: 1, minHeight: 0 }}>
-          <div className="tile" style={{ padding: '0.9em', display: 'flex', flexDirection: 'column', gap: '0.6em', minHeight: 0 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div className="bar" style={{ width: '4.6em', height: '0.36em' }} />
-              <div style={{ display: 'flex', gap: '0.35em' }}>
-                <div style={{ width: '0.45em', height: '0.45em', borderRadius: '99em', background: a }} />
-                <div style={{ width: '0.45em', height: '0.45em', borderRadius: '99em', background: 'rgba(255,255,255,.2)' }} />
-              </div>
-            </div>
-            <svg viewBox="0 0 300 100" preserveAspectRatio="none" style={{ flex: 1, width: '100%', minHeight: 0 }}>
-              <defs>
-                <linearGradient id={`g-${kind}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={a} stopOpacity="0.35" />
-                  <stop offset="100%" stopColor={a} stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              {[20, 40, 60, 80].map((y) => (
-                <line key={y} x1="0" y1={y} x2="300" y2={y} stroke="rgba(255,255,255,.055)" strokeWidth="0.5" />
-              ))}
-              <path d="M0 78 C 22 70, 34 46, 54 50 S 88 66, 108 52 S 140 20, 164 28 S 196 54, 218 42 S 250 12, 272 18 L 300 10 L 300 100 L 0 100 Z" fill={`url(#g-${kind})`} />
-              <path d="M0 78 C 22 70, 34 46, 54 50 S 88 66, 108 52 S 140 20, 164 28 S 196 54, 218 42 S 250 12, 272 18 L 300 10" fill="none" stroke={a} strokeWidth="1.4" />
-            </svg>
+  // shop
+  return (
+    <div className="shot" style={{ height: '100%', background: '#fff' }}>
+      <div className="mockbar" style={{ background: 'linear-gradient(90deg,#4b1f2f,#9e2a3c 60%,#d44a3f)' }}><i /><i /><i /><span className="url" /></div>
+      <div style={{ padding: 9 * s, display: 'grid', gap: 7 * s }}>
+        <div style={{ height: 44 * s, borderRadius: 5, background: 'linear-gradient(120deg,#12141c,#3a2230 55%,#8a2f36)', display: 'flex', alignItems: 'center', padding: 8 * s, gap: 6 * s }}>
+          <div style={{ flex: 1, display: 'grid', gap: 5 * s }}>
+            <MiniRow w="55%" h={5 * s} o={0.8} />
+            <MiniRow w="38%" h={3.5 * s} o={0.4} />
           </div>
-          <div className="tile" style={{ padding: '0.9em', display: 'flex', flexDirection: 'column', gap: '0.7em', minHeight: 0 }}>
-            <div className="bar" style={{ width: '4em', height: '0.36em' }} />
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8em', flex: 1 }}>
-              <svg viewBox="0 0 42 42" style={{ width: '4.6em', height: '4.6em', flex: 'none' }}>
-                <circle cx="21" cy="21" r="16" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="5" />
-                <circle cx="21" cy="21" r="16" fill="none" stroke={a} strokeWidth="5" strokeDasharray="62 100" strokeLinecap="round" transform="rotate(-90 21 21)" />
-                <circle cx="21" cy="21" r="16" fill="none" stroke="rgba(255,255,255,.28)" strokeWidth="5" strokeDasharray="20 100" strokeDashoffset="-64" strokeLinecap="round" transform="rotate(-90 21 21)" />
-              </svg>
-              <div style={{ display: 'grid', gap: '0.45em', flex: 1 }}>
-                {[0, 1, 2].map((i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.4em' }}>
-                    <div style={{ width: '0.4em', height: '0.4em', borderRadius: '99em', background: i === 0 ? a : 'rgba(255,255,255,.22)' }} />
-                    <div className="bar" style={{ flex: 1, height: '0.3em', opacity: 0.55 }} />
-                  </div>
-                ))}
-              </div>
+          <div style={{ width: 30 * s, height: 12 * s, borderRadius: 3, background: '#e04a3a' }} />
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 5 * s }}>
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} style={{ display: 'grid', gap: 4 * s }}>
+              <div style={{ height: 34 * s, borderRadius: 4, background: ['#eef1f6', '#f7ece8', '#eaf3ee', '#eef0f7'][i] }} />
+              <MiniRow w="80%" h={3 * s} dark o={0.4} />
+              <MiniRow w="45%" h={3 * s} dark o={0.25} />
             </div>
-            <div style={{ display: 'grid', gap: '0.45em' }}>
-              {[0, 1].map((i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.45em' }}>
-                  <div style={{ width: '1.1em', height: '1.1em', borderRadius: '0.3em', background: 'rgba(255,255,255,.09)' }} />
-                  <div className="bar" style={{ flex: 1, height: '0.3em', opacity: 0.4 }} />
-                  <div className="bar" style={{ width: '1.2em', height: '0.3em', opacity: 0.6 }} />
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>
   )
-}
-
-/* ------------------------------------------------------------------ */
-/*  PORTRAIT                                                           */
-/* ------------------------------------------------------------------ */
-export const PORTRAIT = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85'
-
-export function Portrait({ style, imgStyle }: { style?: CSSProperties; imgStyle?: CSSProperties }) {
-  return (
-    <div className="portrait-frame" style={style}>
-      <img src={PORTRAIT} alt="Muhammad Aslam" style={imgStyle} />
-    </div>
-  )
-}
-
-export const ICONS = {
-  ArrowRight, ArrowUpRight, Download, Github, Linkedin, Twitter, Dribbble,
-  Mail, MapPin, Phone, ExternalLink, Star, Code2, Layers, Palette, Rocket,
-  ShieldCheck, Zap, Database, Cloud, Figma, PenTool, Search, Gauge, Award,
-  Trophy, BadgeCheck, Quote, Send, ArrowUp, Globe, Check, Sparkles, Boxes,
-  Cpu, Terminal, GitBranch, Monitor, Accessibility, Users, Compass,
 }

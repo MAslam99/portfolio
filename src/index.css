@@ -1,0 +1,528 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #0b1120;
+  --color-ink-2: #0e1729;
+  --color-accent: #60a5fa;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #070b14;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+::selection { background: rgba(96, 165, 250, 0.25); }
+
+/* ============================================================
+   SCREEN — the 1440px desktop canvas every page is designed on
+   ============================================================ */
+.screen {
+  width: 1440px;
+  position: relative;
+  overflow: hidden;
+  background: #0b1120;
+  color: #f1f5f9;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.011em;
+  isolation: isolate;
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(760px 420px at 82% -8%, rgba(96, 165, 250, 0.13), transparent 62%),
+    radial-gradient(620px 380px at 6% 4%, rgba(59, 130, 246, 0.07), transparent 65%);
+  z-index: 0;
+}
+
+.screen > * { position: relative; z-index: 1; }
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #60a5fa;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(96,165,250,.1), #60a5fa);
+}
+.eyebrow.plain::before { display: none; }
+
+.h1 {
+  font-size: 62px;
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.042em;
+  color: #f8fafc;
+}
+.h2 {
+  font-size: 38px;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: #f8fafc;
+}
+.h3 {
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #f1f5f9;
+}
+.body { font-size: 13.5px; line-height: 1.7; color: #94a3b8; font-weight: 400; }
+.muted { color: #94a3b8; }
+.dim { color: #64748b; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.text-gradient {
+  background: linear-gradient(96deg, #ffffff 0%, #dbeafe 42%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   CHROME / NAV
+   ============================================================ */
+.nav {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(11, 17, 32, 0.72);
+  backdrop-filter: blur(18px);
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(155deg, rgba(96, 165, 250, 0.22), rgba(96, 165, 250, 0.05));
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px -8px rgba(96, 165, 250, 0.6);
+  color: #dbeafe;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  position: relative;
+}
+.logo-mark span { position: relative; z-index: 1; }
+.logo-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: radial-gradient(60% 60% at 30% 20%, rgba(255, 255, 255, 0.18), transparent 70%);
+}
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #94a3b8;
+  padding: 8px 13px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-link.active { color: #f8fafc; background: rgba(255, 255, 255, 0.05); }
+.nav-link:hover { color: #e2e8f0; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #7cb6fc, #60a5fa);
+  color: #071120;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 26px -12px rgba(96, 165, 250, 0.9);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.035);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.btn-outline {
+  background: transparent;
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.btn-sm { height: 34px; padding: 0 13px; font-size: 11.5px; border-radius: 9px; }
+.btn-lg { height: 46px; padding: 0 22px; font-size: 13px; }
+
+/* ============================================================
+   SURFACES
+   ============================================================ */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.048), rgba(255, 255, 255, 0.014));
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 18px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+}
+.card-hover {
+  border-color: rgba(96, 165, 250, 0.34);
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.09), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 28px 60px -28px rgba(37, 99, 235, 0.45);
+}
+.panel {
+  background: rgba(255, 255, 255, 0.026);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+}
+.divider { height: 1px; background: rgba(255, 255, 255, 0.07); }
+
+/* ============================================================
+   BADGES / CHIPS
+   ============================================================ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 25px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+.chip-accent {
+  background: rgba(96, 165, 250, 0.1);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: #bfdbfe;
+}
+.chip-soft { background: rgba(255, 255, 255, 0.03); color: #94a3b8; border-color: rgba(255,255,255,0.06); }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.07);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #a7f3d0;
+  letter-spacing: 0.01em;
+}
+.dot { width: 6px; height: 6px; border-radius: 99px; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14); }
+.dot-pulse { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14); }
+  50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.04); }
+}
+
+/* ============================================================
+   ICON TILE
+   ============================================================ */
+.icon-tile {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, rgba(96, 165, 250, 0.16), rgba(96, 165, 250, 0.04));
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  color: #93c5fd;
+  flex: none;
+}
+.icon-tile.neutral {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+}
+
+/* ============================================================
+   IMAGERY
+   ============================================================ */
+.portrait-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #111c31;
+  box-shadow: 0 40px 90px -40px rgba(2, 6, 23, 1), 0 0 0 1px rgba(96, 165, 250, 0.06);
+}
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(205deg, rgba(59, 130, 246, 0.32), transparent 55%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.82) contrast(1.04) brightness(0.96); }
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(11, 17, 32, 0) 45%, rgba(11, 17, 32, 0.55) 100%),
+    radial-gradient(120% 80% at 100% 0%, rgba(96, 165, 250, 0.18), transparent 55%);
+  pointer-events: none;
+}
+
+.avatar { border-radius: 999px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.14); }
+
+/* ============================================================
+   PROJECT / APP SCREENSHOT MOCKS
+   ============================================================ */
+.browser {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d1526;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.browser-bar {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.browser-dot { width: 6px; height: 6px; border-radius: 99px; }
+
+.appshot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1424;
+  color: #e2e8f0;
+  display: flex;
+  font-size: 8px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.appshot .aside {
+  width: 17%;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.018);
+  padding: 1.4em 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+}
+.appshot .main { flex: 1; padding: 1.4em 1.5em; display: flex; flex-direction: column; gap: 1.1em; }
+.appshot .tile {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.7em;
+}
+.appshot .bar {
+  border-radius: 99em;
+  background: rgba(255, 255, 255, 0.09);
+  height: 0.5em;
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline { position: relative; padding-left: 26px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 4px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.55), rgba(255, 255, 255, 0.07) 70%);
+}
+.tl-item { position: relative; }
+.tl-dot {
+  position: absolute;
+  left: -26px;
+  top: 5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 99px;
+  background: #0b1120;
+  border: 1.5px solid rgba(96, 165, 250, 0.7);
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.07);
+}
+.tl-dot.filled { background: #60a5fa; border-color: #93c5fd; box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14); }
+
+/* ============================================================
+   FORM
+   ============================================================ */
+.field {
+  height: 40px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 11.5px;
+  color: #64748b;
+}
+.field.focus { border-color: rgba(96, 165, 250, 0.55); box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1); }
+.label { font-size: 10.5px; font-weight: 500; color: #cbd5e1; letter-spacing: 0.01em; }
+
+/* ============================================================
+   BOARD
+   ============================================================ */
+.board {
+  position: relative;
+  width: 6400px;
+  height: 3660px;
+  background: #070b14;
+  overflow: hidden;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  color: #f1f5f9;
+}
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1200px 700px at 12% -4%, rgba(59, 130, 246, 0.14), transparent 60%),
+    radial-gradient(1000px 600px at 92% 4%, rgba(96, 165, 250, 0.09), transparent 62%),
+    radial-gradient(900px 700px at 50% 108%, rgba(37, 99, 235, 0.1), transparent 65%);
+  pointer-events: none;
+}
+.board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(1400px 900px at 50% 40%, #000 20%, transparent 85%);
+  pointer-events: none;
+  opacity: 0.5;
+}
+.board > * { position: relative; z-index: 1; }
+
+.frame-shell {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1120;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 40px 90px -40px rgba(0, 0, 0, 0.95);
+}
+.frame-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.frame-label .num { color: #60a5fa; font-weight: 600; }
+.frame-label .line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.12), transparent); }
+
+/* ============================================================
+   SITE CHROME — one-page shell
+   ============================================================ */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+
+#home, #about, #skills, #services, #projects,
+#experience, #achievements, #testimonials, #contact, #footer {
+  scroll-margin-top: 84px;
+}
+
+a.btn { color: inherit; text-decoration: none; }
+a.social-link { text-decoration: none; }
+
+:where(a, .btn):focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .nav { height: 64px; padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav .btn { display: none; }
+  #home, #about, #skills, #services, #projects,
+  #experience, #achievements, #testimonials, #contact, #footer {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* ============================================================
+   ANIMATION HELPERS (static for capture)
+   ============================================================ */
+.spin-slow { animation: spin 22s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.float { animation: float 7s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

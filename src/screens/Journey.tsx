@@ -26,11 +26,23 @@ export function Experience() {
           <div className="tl-item">
             <span className="dot" />
             <div className="tl-row">
-              <div className="tl-year">2021 – 2023</div>
+              <div className="tl-year">2022 – 2026</div>
               <div>
                 <div className="tl-title">BS Computer Science</div>
-                <div className="tl-org">University of Larkano</div>
-                <div className="tl-note">Graduated with 3.72 CGPA</div>
+                <div className="tl-org">QUEST, Nawabshah</div>
+                <div className="tl-note">Graduated with 3rd Position</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="tl-item">
+            <span className="dot" />
+            <div className="tl-row">
+              <div className="tl-year">2020</div>
+              <div>
+                <div className="tl-title">Intermediate (HSSC)</div>
+                <div className="tl-org">Government Degree College Larkana</div>
+                <div className="tl-note">Larkana, Sindh</div>
               </div>
             </div>
           </div>
@@ -44,9 +56,12 @@ export function Experience() {
             Education
           </div>
           <h3 className="h3">BS Computer Science</h3>
-          <div className="uni">University of Larkano</div>
-          <div className="meta">(2021 – 2025)</div>
-          <div className="meta">CGPA: 3.72 / 4.00</div>
+          <div className="uni">QUEST, Nawabshah</div>
+          <div className="meta">(2022 – 2026) · 3rd Position</div>
+          <div className="edu-sep" />
+          <h3 className="h3">Intermediate (HSSC)</h3>
+          <div className="uni">Government Degree College Larkana</div>
+          <div className="meta">(2020)</div>
         </div>
       </div>
     </div>
@@ -54,9 +69,9 @@ export function Experience() {
 }
 
 const CERTS = [
+  { brand: 'quest', label: 'QUEST Nawabshah', t: '3rd Position', color: '#c9a227' },
   { brand: 'google', label: 'Google', t: 'AI Essentials', color: '#4285F4' },
   { brand: 'meta', label: 'Meta', t: 'Front-End Developer', color: '#0668E1' },
-  { brand: 'coursera', label: 'Coursera', t: 'Machine Learning', color: '#0056D2' },
 ]
 
 export function Achievements() {
@@ -85,7 +100,7 @@ export function Achievements() {
         <div className="card ach-stat">
           <Star size={26} color="#f5b83d" strokeWidth={1.8} fill="#f5b83d" />
           <div>
-            <div className="n">1st</div>
+            <div className="n">3rd</div>
             <div className="l">Position</div>
           </div>
         </div>
@@ -93,24 +108,28 @@ export function Achievements() {
 
       <div className="certs">
         {CERTS.map((c) => (
-          <div key={c.brand}>
+          <div key={c.label + c.t}>
             <div className="cert">
               <div className="brand" style={{ color: c.color }}>
-                <BrandIcon name={c.brand} size={16} />
+                {c.brand === 'quest' ? <GraduationCap size={16} /> : <BrandIcon name={c.brand} size={16} />}
                 {c.label}
               </div>
               <div className="line" />
               <div className="t1">{c.t}</div>
-              <div className="t2">Certificate of Completion</div>
-              <div className="t3">This certificate is awarded to Muhammad Aslam</div>
+              <div className="t2">{c.brand === 'quest' ? 'Certificate of Achievement' : 'Certificate of Completion'}</div>
+              <div className="t3">
+                {c.brand === 'quest'
+                  ? 'Awarded to Mohammad Aslam — BS Computer Science, Class of 2026'
+                  : 'This certificate is awarded to Mohammad Aslam'}
+              </div>
               <div className="seal" />
-              <div className="sig l">Director</div>
-              <div className="sig r">Instructor</div>
+              <div className="sig l">{c.brand === 'quest' ? 'Registrar' : 'Director'}</div>
+              <div className="sig r">{c.brand === 'quest' ? 'Vice Chancellor' : 'Instructor'}</div>
             </div>
             <div className="cert-cap">
               {c.label}
               <br />
-              {c.brand === 'google' ? 'AI Essentials' : c.brand === 'meta' ? 'Front-End Dev' : 'Machine Learning'}
+              {c.brand === 'quest' ? 'BS Computer Science — 3rd Position' : c.t}
             </div>
           </div>
         ))}

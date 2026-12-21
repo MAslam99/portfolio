@@ -31,7 +31,7 @@ export default function Home() {
           <h1 className="h1" style={{ marginTop: 26 }}>
             Hi, I&apos;m
             <br />
-            <span className="grad-text">Muhammad Aslam</span>
+            <span className="grad-text">Mohammad Aslam</span>
           </h1>
 
           <div className="home-role">Full Stack Developer &amp; AI Enthusiast</div>
@@ -65,7 +65,7 @@ export default function Home() {
             <path d="M560 6 C 330 100, 285 270, 365 450 S 500 620, 560 650" stroke="#3a92ff" strokeOpacity="0.18" strokeWidth="1.5" />
           </svg>
 
-          <img className="hero-dp" src={dp} alt="Muhammad Aslam" />
+          <img className="hero-dp" src={dp} alt="Mohammad Aslam" />
 
           <div className="hero-badges">
             {BADGES.map((b) => (

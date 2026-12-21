@@ -3,175 +3,206 @@ import { readFileSync, existsSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const root = process.cwd()
-const photoPath = resolve(root, 'src/assets/aslam-face.png')
-const outPath = resolve(root, 'public/Muhammad-Aslam-CV.pdf')
+const outPath = resolve(root, 'public/Mohammad-Aslam-CV.pdf')
 mkdirSync(resolve(root, 'public'), { recursive: true })
 
-const photo = existsSync(photoPath)
-  ? `data:image/png;base64,${readFileSync(photoPath).toString('base64')}`
-  : ''
+/* Computer Modern Serif (SIL OFL) — same typeface family as the
+   Ashfaque-Ali-CV-Template, bundled under scripts/fonts so the PDF is
+   reproducible offline. */
+const fontDir = resolve(root, 'scripts/fonts')
+const font = (file) => {
+  const p = resolve(fontDir, file)
+  if (!existsSync(p)) throw new Error(`Missing CV font: ${p}`)
+  return `data:font/woff;base64,${readFileSync(p).toString('base64')}`
+}
 
-const html = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<style>
-  @page { size: A4; margin: 0; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: "Inter", Arial, sans-serif; color: #17202f;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    font-size: 10.2px; line-height: 1.55;
-  }
-  .page { width: 210mm; min-height: 297mm; padding: 0; background: #fff; position: relative; }
-  .band {
-    background: linear-gradient(120deg, #0a1a33 0%, #0d2a54 55%, #0f4c96 100%);
-    color: #fff; padding: 18mm 16mm 12mm; display: flex; gap: 10mm; align-items: center;
-  }
-  .band .who { flex: 1; }
-  .band h1 { margin: 0; font-size: 30px; letter-spacing: -0.03em; line-height: 1.05; font-weight: 800; }
-  .band .role { margin-top: 4px; font-size: 13.5px; color: #9fc9ff; font-weight: 600; letter-spacing: 0.01em; }
-  .band .contact { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: 9.6px; color: #dbe8fa; }
-  .band .contact b { color: #fff; font-weight: 600; }
-  .photo {
-    width: 30mm; height: 36mm; border-radius: 4mm; overflow: hidden; flex: none;
-    background: linear-gradient(160deg, #4d9bff, #17489c);
-    border: 1.2mm solid rgba(255,255,255,.85);
-  }
-  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-  .body { padding: 9mm 16mm 24mm; }
-  .sec { margin-bottom: 6.2mm; }
-  .sec h2 {
-    margin: 0 0 2.6mm; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
-    color: #0a65fa; font-weight: 700; display: flex; align-items: center; gap: 3mm;
-  }
-  .sec h2::after { content: ""; flex: 1; height: 1px; background: #d9e4f4; }
-  .summary { font-size: 10.1px; color: #3b4759; margin: 0; }
-  .row { display: flex; justify-content: space-between; gap: 6mm; }
-  .item { margin-bottom: 3.6mm; }
-  .item:last-child { margin-bottom: 0; }
-  .item .t { font-size: 11.2px; font-weight: 700; color: #101a2a; }
-  .item .o { font-size: 10.2px; color: #0a65fa; font-weight: 600; }
-  .item .d { font-size: 9.2px; color: #6c7a8e; white-space: nowrap; }
-  .item ul { margin: 1.2mm 0 0; padding-left: 4.5mm; color: #3b4759; }
-  .item li { margin-bottom: 0.7mm; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; }
-  .kv { display: flex; gap: 2.5mm; align-items: baseline; font-size: 9.9px; color: #3b4759; }
-  .kv b { color: #101a2a; font-weight: 600; min-width: 26mm; }
-  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; }
-  .chip {
-    padding: 0.9mm 2.4mm; border-radius: 999px; background: #eef4fd; color: #14498f;
-    border: 1px solid #d7e5f8; font-size: 9.1px; font-weight: 500;
-  }
-  .skill-row { display: flex; gap: 3mm; margin-bottom: 1.8mm; font-size: 9.9px; }
-  .skill-row b { min-width: 30mm; color: #101a2a; font-weight: 600; }
-  .skill-row span { color: #3b4759; }
-  .foot {
-    position: absolute; left: 16mm; right: 16mm; bottom: 7mm;
-    border-top: 1px solid #e2eaf5; padding-top: 2mm;
-    display: flex; justify-content: space-between; font-size: 8.2px; color: #8a97a9;
-  }
-  .cert { display: flex; justify-content: space-between; font-size: 9.8px; margin-bottom: 1.4mm; }
-  .cert b { color: #101a2a; font-weight: 600; }
-  .cert span { color: #6c7a8e; }
-</style>
-</head>
-<body>
-<div class="page">
-  <div class="band">
-    <div class="who">
-      <h1>Muhammad Aslam</h1>
-      <div class="role">Full Stack Developer &amp; AI Enthusiast</div>
-      <div class="contact">
-        <span><b>Email:</b> aslammushaikh@gmail.com</span>
-        <span><b>Location:</b> Pakistan</span>
-        <span><b>GitHub:</b> github.com/MAslam99</span>
-        <span><b>LinkedIn:</b> linkedin.com/in/muhammadaslam99</span>
+const fontFaces = `
+  @font-face { font-family: 'CMU Serif'; src: url(${font('cmunrm.woff')}) format('woff'); font-weight: 400; font-style: normal; }
+  @font-face { font-family: 'CMU Serif'; src: url(${font('cmunbx.woff')}) format('woff'); font-weight: 700; font-style: normal; }
+  @font-face { font-family: 'CMU Serif'; src: url(${font('cmunti.woff')}) format('woff'); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'CMU Serif'; src: url(${font('cmunbi.woff')}) format('woff'); font-weight: 700; font-style: italic; }
+`
+
+/* Small-caps section heading exactly like the template: first letter at
+   12 pt, remaining capitals at 8.25 pt. */
+const sc = (text) =>
+  text
+    .split(' ')
+    .map((word) => `<span class="sc-word"><span class="sc-big">${word[0]}</span>${word.slice(1).toUpperCase()}</span>`)
+    .join(' ')
+
+const section = (title, body) => `
+    <section class="sec">
+      <h2 class="sec-head">${sc(title)}</h2>
+      <div class="sec-body">${body}</div>
+    </section>`
+
+const education = `
+      <div class="entry">
+        <div class="row">
+          <div class="t">Quaid-e-Awam University of Engineering, Science &amp; Technology (QUEST)</div>
+          <div class="loc">Nawabshah, Sindh</div>
+        </div>
+        <div class="row">
+          <div class="o">Bachelor of Science in Computer Science; 3rd Position</div>
+          <div class="d">2022 – 2026</div>
+        </div>
+        <div class="note">Relevant coursework: Data Structures, Algorithms, Databases, Operating Systems, Software Engineering, AI/ML</div>
       </div>
-    </div>
-    ${photo ? `<div class="photo"><img src="${photo}" alt="" /></div>` : ''}
-  </div>
+      <div class="entry">
+        <div class="row">
+          <div class="t">Government Degree College Larkana</div>
+          <div class="loc">Larkana, Sindh</div>
+        </div>
+        <div class="row">
+          <div class="o">Intermediate (HSSC)</div>
+          <div class="d">2020</div>
+        </div>
+      </div>`
 
-  <div class="body">
-    <div class="sec">
-      <h2>Profile</h2>
-      <p class="summary">
-        Dedicated Full Stack Developer with a strong passion for technology, innovation and
-        problem-solving. I build scalable, responsive web applications and secure APIs with
-        React, Node.js and modern databases, and I am continuously exploring AI and the latest
-        web technologies.
-      </p>
-    </div>
-
-    <div class="sec">
-      <h2>Experience</h2>
-      <div class="item">
-        <div class="row"><div class="t">Software Developer</div><div class="d">2023 – Present</div></div>
-        <div class="o">Ishraq Innovation</div>
+const experience = `
+      <div class="entry">
+        <div class="row">
+          <div class="t">Software Developer</div>
+          <div class="loc">2023 – Present</div>
+        </div>
+        <div class="row">
+          <div class="o">Ishraq Innovation</div>
+        </div>
         <ul>
           <li>Build and maintain modern, responsive web applications for real-world clients.</li>
           <li>Design REST APIs with Node.js and Express and model data in MongoDB and MySQL.</li>
           <li>Collaborate on UI/UX, performance and accessibility improvements across products.</li>
         </ul>
-      </div>
-    </div>
+      </div>`
 
-    <div class="sec">
-      <h2>Education</h2>
-      <div class="item">
-        <div class="row"><div class="t">BS Computer Science</div><div class="d">2021 – 2025</div></div>
-        <div class="o">University of Larkano</div>
-        <div style="font-size:9.6px;color:#3b4759;margin-top:.8mm">CGPA: 3.72 / 4.00</div>
+const projects = `
+      <div class="entry">
+        <div class="row">
+          <div class="t">AI-Driven Distributed Smart Coach Service Management System <span class="pipe">|</span> <span class="tech">Final Year Project</span></div>
+        </div>
+        <ul class="plist">
+          <li>Final-year project: an AI-driven, distributed platform digitising intercity bus booking, live GPS tracking, and fleet analytics across Pakistan.</li>
+          <li>Developed AI ETA prediction (LSTM + Transformer) and Urdu/Roman-Urdu voice booking (Whisper + NLP).</li>
+          <li>Contributed to data processing, feature engineering, model evaluation, and research documentation.</li>
+        </ul>
       </div>
-    </div>
+      <div class="entry">
+        <div class="row">
+          <div class="t">Point of Sale Desktop Application <span class="pipe">|</span> <span class="tech">Point-of-Sale, Desktop</span></div>
+        </div>
+        <ul class="plist">
+          <li>Desktop point-of-sale application for general-store billing, inventory management, and sales tracking.</li>
+        </ul>
+      </div>`
 
-    <div class="sec">
-      <h2>Selected Projects</h2>
-      <div class="item">
-        <div class="row"><div class="t">University Admission Portal</div><div class="d">React · Node.js · MongoDB</div></div>
-        <div style="color:#3b4759">Complete admission system for University of Larkano with a 7-step wizard, automated exam venue allocation and a modern dashboard.</div>
-      </div>
-      <div class="item">
-        <div class="row"><div class="t">Blockchain Land Record</div><div class="d">Blockchain · Web</div></div>
-        <div style="color:#3b4759">Tamper-proof land registry with transparent ownership records and an administrative dashboard.</div>
-      </div>
-      <div class="item">
-        <div class="row"><div class="t">ThinkBoard · Live Chat App · E-Commerce Store</div><div class="d">Web Apps</div></div>
-        <div style="color:#3b4759">Kanban workspace, real-time messaging platform and a full storefront with cart and checkout.</div>
-      </div>
-    </div>
+const skills = `
+      <div class="skills">
+        <div class="skill"><b>Languages:</b> JavaScript (ES6+), TypeScript, Python, C#, SQL, HTML/CSS</div>
+        <div class="skill"><b>Frameworks:</b> React, Next.js, Node.js, Express, .NET, Tailwind CSS, Vite</div>
+        <div class="skill"><b>Databases:</b> MongoDB, MySQL, PostgreSQL, Redis, SQLite</div>
+        <div class="skill"><b>Libraries:</b> PyTorch, pandas, NumPy, Scikit-learn, Whisper, LangChain</div>
+        <div class="skill"><b>Developer Tools:</b> Git, GitHub, Docker, Postman, VS Code, Figma, Linux</div>
+      </div>`
 
-    <div class="sec">
-      <h2>Technical Skills</h2>
-      <div class="skill-row"><b>Frontend</b><span>React, Next.js, TypeScript, HTML5, Tailwind CSS</span></div>
-      <div class="skill-row"><b>Backend</b><span>Node.js, Express, Python, C#, REST APIs</span></div>
-      <div class="skill-row"><b>Databases</b><span>MongoDB, MySQL, PostgreSQL</span></div>
-      <div class="skill-row"><b>Tools</b><span>Git, GitHub, Docker, VS Code, Postman</span></div>
-      <div class="skill-row"><b>Soft skills</b><span>Problem solving, team collaboration, communication, project management</span></div>
-    </div>
+const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mohammad Aslam - CV</title>
+<style>
+${fontFaces}
+  @page { size: 8.5in 11in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: 'CMU Serif', 'Latin Modern Roman', 'Times New Roman', serif;
+    color: #000;
+    font-size: 9.96pt;
+    line-height: 1.43;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { width: 8.5in; min-height: 11in; padding: 0 36pt; background: #fff; }
 
-    <div class="sec">
-      <h2>Certifications</h2>
-      <div class="cert"><b>Google AI Essentials</b><span>Google</span></div>
-      <div class="cert"><b>Meta Front-End Developer</b><span>Meta</span></div>
-      <div class="cert"><b>Machine Learning</b><span>Coursera</span></div>
-    </div>
+  /* ---------- header ---------- */
+  .name {
+    font-weight: 700;
+    font-size: 24.8pt;
+    line-height: 1;
+    text-align: center;
+    padding-top: 34pt;
+  }
+  .contact {
+    text-align: center;
+    font-size: 9.96pt;
+    line-height: 1.2;
+    margin-top: 0.1pt;
+    white-space: nowrap;
+  }
+  .contact .sep { padding: 0 2.6pt; }
+  .contact a {
+    color: #000;
+    text-decoration: underline;
+    text-decoration-thickness: 0.55pt;
+    text-underline-offset: 2pt;
+  }
 
-    <div class="sec" style="margin-bottom:0">
-      <h2>Achievements &amp; Languages</h2>
-      <div class="grid2">
-        <div class="kv"><b>Achievements</b><span>5+ awards and recognitions</span></div>
-        <div class="kv"><b>Languages</b><span>English, Urdu</span></div>
-        <div class="kv"><b>Highlight</b><span>1st position — university project showcase</span></div>
-        <div class="kv"><b>Availability</b><span>Open for work</span></div>
-      </div>
-    </div>
+  /* ---------- sections ---------- */
+  .sec { margin-top: 10.4pt; }
+  .sec-head {
+    font-size: 8.25pt;
+    font-weight: 400;
+    line-height: 1;
+    padding-bottom: 2.95pt;
+    border-bottom: 0.9pt solid #000;
+    display: flex;
+    align-items: baseline;
+    column-gap: 2.2pt;
+  }
+  .sc-big { font-size: 11.95pt; }
+  .sec-body { padding: 0 5.4pt 0 10.8pt; }
+
+  .entry { margin-top: 4.35pt; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 4pt; }
+  .t { font-weight: 700; font-size: 10.9pt; line-height: 1.18; }
+  .loc { font-size: 9.96pt; white-space: nowrap; }
+  .o { font-style: italic; font-size: 9.96pt; line-height: 1.45; }
+  .d { font-style: italic; font-size: 9.96pt; white-space: nowrap; }
+  .note { font-style: italic; font-size: 9.19pt; line-height: 1.5; }
+  .pipe { font-weight: 400; font-size: 9.4pt; }
+  .tech { font-style: italic; font-weight: 400; font-size: 9.6pt; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  .plist { margin-top: 2.2pt; }
+  li {
+    position: relative;
+    padding-left: 24pt;
+    font-size: 9.96pt;
+    line-height: 14.25pt;
+  }
+  li::before {
+    content: "•";
+    position: absolute;
+    left: 12pt;
+    top: 0;
+  }
+
+  .skills { margin-top: 0; }
+  .skill { font-size: 9.96pt; line-height: 12.75pt; }
+  .skill b { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="name">Mohammad Aslam</div>
+  <div class="contact">
+    <a href="mailto:aslammushaikh@gmail.com">aslammushaikh@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/mohammadaslam99">linkedin.com/in/mohammadaslam99</a><span class="sep">|</span><a href="https://github.com/MAslam99">github.com/MAslam99</a>
   </div>
-
-  <div class="foot">
-    <span>Muhammad Aslam — Curriculum Vitae</span>
-    <span>aslammushaikh@gmail.com · github.com/MAslam99</span>
-  </div>
+${section('Education', education)}
+${section('Experience', experience)}
+${section('Projects', projects)}
+${section('Technical Skills', skills)}
 </div>
 </body>
 </html>`
@@ -182,13 +213,14 @@ const browser = await puppeteer.launch({
   args: ['--no-sandbox', '--font-render-hinting=none'],
 })
 const page = await browser.newPage()
-await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 2 })
+await page.setViewport({ width: 816, height: 1056, deviceScaleFactor: 2 })
 await page.setContent(html, { waitUntil: 'networkidle0' })
+await page.evaluate(() => document.fonts.ready)
 mkdirSync(resolve(root, '.shots'), { recursive: true })
 await page.screenshot({ path: resolve(root, '.shots/cv-preview.png'), fullPage: true })
 await page.pdf({
   path: outPath,
-  format: 'A4',
+  format: 'Letter',
   printBackground: true,
   margin: { top: 0, right: 0, bottom: 0, left: 0 },
 })

@@ -10,19 +10,19 @@ export default function About() {
           <h1 className="h1">About Me</h1>
           <div className="lead">Passionate Developer, Lifelong Learner</div>
           <p className="body">
-            I&apos;m Muhammad Aslam, a dedicated Full Stack Developer with a strong
+            I&apos;m Mohammad Aslam, a dedicated Full Stack Developer with a strong
             passion for technology, innovation and problem-solving. I love building
             scalable web applications and exploring the latest in AI and web
             technologies.
           </p>
-          <a className="btn btn-primary" href={CV_URL} download="Muhammad-Aslam-CV.pdf" style={{ marginTop: 34 }}>
+          <a className="btn btn-primary" href={CV_URL} download="Mohammad-Aslam-CV.pdf" style={{ marginTop: 34 }}>
             Download CV <Download size={16} strokeWidth={2.2} />
           </a>
         </div>
 
         <div className="about-dp-card">
           <div className="arc" />
-          <img src={dp} alt="Muhammad Aslam" />
+          <img src={dp} alt="Mohammad Aslam" />
         </div>
       </div>
 

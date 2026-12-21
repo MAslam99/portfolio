@@ -9,7 +9,7 @@ import face from '../assets/aslam-face.png'
 /* ------------------------------------------------------------------ */
 const QUOTES = [
   {
-    q: 'Muhammad Aslam is an exceptional developer. His work is professional, well-structured and delivered on time.',
+    q: 'Mohammad Aslam is an exceptional developer. His work is professional, well-structured and delivered on time.',
     n: 'Ahmed Raza',
     r: 'CEO, Tech Solutions',
   },
@@ -128,9 +128,9 @@ export function Contact() {
                 className="social-circle"
                 href={
                   s === 'github' ? 'https://github.com/MAslam99'
-                    : s === 'linkedin' ? 'https://www.linkedin.com/in/muhammadaslam99'
-                      : s === 'x' ? 'https://x.com/muhammadaslam99'
-                        : 'https://www.youtube.com/@muhammadaslam99'
+                    : s === 'linkedin' ? 'https://www.linkedin.com/in/mohammadaslam99'
+                      : s === 'x' ? 'https://x.com/mohammadaslam99'
+                        : 'https://www.youtube.com/@mohammadaslam99'
                 }
                 target="_blank"
                 rel="noreferrer"
@@ -183,7 +183,7 @@ export function Footer() {
       </a>
       <div className="fd" />
       <div>
-        <div className="fname">Muhammad Aslam</div>
+        <div className="fname">Mohammad Aslam</div>
         <div className="ftag">Building a better tomorrow with code.</div>
       </div>
 
@@ -208,9 +208,9 @@ export function Footer() {
               style={{ width: 30, height: 30 }}
               href={
                 s === 'github' ? 'https://github.com/MAslam99'
-                  : s === 'linkedin' ? 'https://www.linkedin.com/in/muhammadaslam99'
-                    : s === 'x' ? 'https://x.com/muhammadaslam99'
-                      : 'https://www.youtube.com/@muhammadaslam99'
+                  : s === 'linkedin' ? 'https://www.linkedin.com/in/mohammadaslam99'
+                    : s === 'x' ? 'https://x.com/mohammadaslam99'
+                      : 'https://www.youtube.com/@mohammadaslam99'
               }
               target="_blank"
               rel="noreferrer"
@@ -226,7 +226,7 @@ export function Footer() {
         <a className="fmail" href="mailto:aslammushaikh@gmail.com">
           <Mail size={15} color="#8fb8ea" /> aslammushaikh@gmail.com
         </a>
-        <div className="fcopy">© 2025 Muhammad Aslam. All rights reserved.</div>
+        <div className="fcopy">© 2026 Mohammad Aslam. All rights reserved.</div>
       </div>
     </footer>
   )

@@ -6,43 +6,57 @@ export default function CaseStudy() {
     <div className="screen" style={{ height: 796 }}>
       <div className="case-wrap">
         <div className="case-shot">
-          <Shot kind="admission" />
+          <Shot kind="coach" />
         </div>
 
         <div className="case-body">
           <DotsDeco style={{ position: 'absolute', right: 0, top: 0, opacity: 0.35 }} />
-          <span className="chip">Case Study</span>
+          <span className="chip">Final Year Project</span>
           <h2 className="h2">
-            University Admission
+            AI-Driven Smart Coach
             <br />
-            Portal
+            Service Management System
           </h2>
           <p className="body">
-            A complete admission portal with 7-step wizard, auto exam venue and
-            modern dashboard.
+            An AI-driven, distributed platform digitising intercity bus booking,
+            live GPS tracking and fleet analytics across Pakistan.
           </p>
 
           <div className="case-block">
             <h4 className="h4">Problem</h4>
-            <p>Manual and slow admission process.</p>
+            <p>
+              Intercity bus travel still depends on manual counters, with no
+              real-time tracking or reliable arrival estimates for passengers.
+            </p>
           </div>
           <div className="case-block">
             <h4 className="h4">Solution</h4>
-            <p>A modern, automated admission portal.</p>
+            <p>
+              A unified booking, live GPS and fleet-analytics system with AI ETA
+              prediction (LSTM + Transformer) and Urdu / Roman-Urdu voice booking
+              (Whisper + NLP).
+            </p>
+          </div>
+          <div className="case-block">
+            <h4 className="h4">My Role</h4>
+            <p>
+              ETA model, Whisper voice pipeline and NLP, data processing and
+              feature engineering, research and documentation.
+            </p>
           </div>
 
           <a className="btn btn-primary" href="https://github.com/MAslam99" target="_blank" rel="noreferrer">
-            View Live Project <ArrowRight size={16} strokeWidth={2.2} />
+            View on GitHub <ExternalLink size={16} strokeWidth={2.2} />
           </a>
         </div>
       </div>
 
       <div className="case-foot">
         <a className="case-nav" href="#projects">
-          <ArrowLeft size={16} /> Previous Project
+          <ArrowLeft size={16} /> Back to Projects
         </a>
         <a className="case-nav" href="#experience">
-          Next Project <ArrowRight size={16} />
+          Next: Experience <ArrowRight size={16} />
         </a>
       </div>
     </div>

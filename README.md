@@ -1,4 +1,4 @@
-# Muhammad Aslam — Portfolio
+# Mohammad Aslam — Portfolio
 
 Dark, premium portfolio for a **Full-Stack Developer & AI Enthusiast**, built with
 **React 19 + TypeScript + Vite 8 + Tailwind CSS v4**. The visual language follows the
@@ -43,14 +43,17 @@ The showcase strip (name, "Build • Innovate • Inspire", page count) exists o
 
 ## CV
 
-`public/Muhammad-Aslam-CV.pdf` is a real, one-page A4 CV linked from every download
-button (`<a download>`). It is generated from HTML with the face cutout:
+`public/Mohammad-Aslam-CV.pdf` is a real, one-page US-Letter CV linked from every
+download button (`<a download>`). Its layout mirrors the supplied
+`Ashfaque-Ali-CV-Template.pdf` (Computer Modern typography, small-caps section
+headings, same spacing and hierarchy) and is generated from HTML:
 
 ```bash
-npm run cv             # → public/Muhammad-Aslam-CV.pdf (and .shots/cv-preview.png)
+npm run cv             # → public/Mohammad-Aslam-CV.pdf (and .shots/cv-preview.png)
 ```
 
-Edit the content/style in `scripts/make-cv.mjs` and re-run the command.
+Edit the content/style in `scripts/make-cv.mjs` and re-run the command. The Computer
+Modern webfonts are bundled in `scripts/fonts/` and inlined into the HTML as data URIs.
 
 ## Portrait assets
 
@@ -102,9 +105,9 @@ src/
     About.tsx           Portrait card, info bar, journey / goals
     Skills.tsx          Six skill groups
     Services.tsx        Four service cards
-    Projects.tsx        Featured project + filterable grid
-    CaseStudy.tsx       University Admission Portal case study
-    Journey.tsx         Experience timeline + Achievements/certificates
+    Projects.tsx        Featured FYP + POS desktop app cards
+    CaseStudy.tsx       AI-Driven Smart Coach Service Management System case study
+    Journey.tsx         Experience timeline, education + Achievements/certificates
     Social.tsx          Testimonials, Contact form, Footer, DesignSystem
   ui.tsx                Nav, Wordmark, buttons, icons, screenshot mocks
   techIcons.ts          Inline Simple Icons paths (React, Node, Figma, …)
@@ -118,7 +121,7 @@ scripts/
   serve.mjs             Tiny static server helper used by the capture scripts
   fetch-icons.mjs       Regenerates src/techIcons.ts from Simple Icons metadata
 public/
-  Muhammad-Aslam-CV.pdf Downloadable CV
+  Mohammad-Aslam-CV.pdf Downloadable CV
 ```
 
 ## Deploy to GitHub Pages
@@ -139,8 +142,10 @@ widely:
 
 - **Email:** `aslammushaikh@gmail.com` (used in About, Contact, Footer, CV and the `mailto:` form).
 - **Location:** Pakistan.
-- **Social links:** `github.com/MAslam99`, plus placeholder LinkedIn / X / YouTube URLs.
-- **Projects:** links point to the GitHub profile; previews are hand-built HTML/CSS
-  mocks (`AppShot` in `ui.tsx`).
-- **Company names, testimonials and certificates:** illustrative.
+- **Social links:** `github.com/MAslam99`, plus placeholder LinkedIn / X / YouTube URLs
+  (`mohammadaslam99`).
+- **Projects:** two projects are shown — the AI-Driven Smart Coach Service Management
+  System (final-year project) and a Point of Sale desktop application. Links point to
+  the GitHub profile; previews are hand-built HTML/CSS mocks (`Shot` in `ui.tsx`).
+- **Company names, testimonials and non-QUEST certificates:** illustrative.
 - **Phone:** none is published on the site.

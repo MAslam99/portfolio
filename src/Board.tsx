@@ -66,7 +66,7 @@ export default function Board() {
         </div>
         <div style={{ width: 1, height: 44, background: 'rgba(126,175,255,.22)' }} />
         <div style={{ marginLeft: 4 }}>
-          <div style={{ fontSize: 27, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.1 }}>Muhammad Aslam</div>
+          <div style={{ fontSize: 27, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.1 }}>Mohammad Aslam</div>
           <div style={{ fontSize: 14.5, color: '#a7b7cd', marginTop: 3 }}>Professional Portfolio</div>
         </div>
 

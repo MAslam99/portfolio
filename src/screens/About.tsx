@@ -1,8 +1,9 @@
-﻿import { MapPin, Mail, Briefcase, Download, ArrowRight } from 'lucide-react'
-import { CV_URL } from '../ui'
+﻿import { MapPin, Mail, Briefcase, Download, ArrowRight, LoaderCircle } from 'lucide-react'
+import { CV_FILE, useDownloadCV } from '../ui'
 import dp from '../assets/aslam-waist.png'
 
 export default function About() {
+  const { loading: cvLoading, downloadCV } = useDownloadCV()
   return (
     <div className="screen" style={{ height: 1241 }}>
       <div className="about-top">
@@ -15,9 +16,19 @@ export default function About() {
             scalable web applications and exploring the latest in AI and web
             technologies.
           </p>
-          <a className="btn btn-primary" href={CV_URL} download="Mohammad-Aslam-CV.pdf" style={{ marginTop: 34 }}>
-            Download CV <Download size={16} strokeWidth={2.2} />
-          </a>
+          <button
+            type="button"
+            className={'btn btn-primary' + (cvLoading ? ' is-loading' : '')}
+            onClick={downloadCV}
+            aria-busy={cvLoading}
+            style={{ marginTop: 34 }}
+          >
+            {cvLoading ? (
+              <>Preparing CV <LoaderCircle size={16} strokeWidth={2.4} className="spin" aria-hidden="true" /></>
+            ) : (
+              <>Download CV <Download size={16} strokeWidth={2.2} aria-hidden="true" /></>
+            )}
+          </button>
         </div>
 
         <div className="about-dp-card">

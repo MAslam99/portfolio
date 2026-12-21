@@ -253,6 +253,10 @@ a { color: inherit; }
 }
 .btn-sm { height: 38px; padding: 0 18px; font-size: 13px; }
 .btn-block { width: 100%; }
+.btn.is-loading { cursor: progress; opacity: 0.92; }
+.btn.is-loading:hover { transform: none; }
+.spin { animation: spin 0.75s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .pill {
   display: inline-flex;

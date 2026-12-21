@@ -1,14 +1,68 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import {
   ArrowRight, ArrowUpRight, Download, Mail, MapPin, Menu, X, Check,
   Monitor, Briefcase, Trophy, Star, GraduationCap, Send, ChevronLeft,
   ChevronRight, ArrowLeft, Code2, Sparkles, Rocket, Lock, Database,
-  Server, Bot, Boxes, Cloud, Cpu, Palette, Layers,
+  Server, Bot, Boxes, Cloud, Cpu, Palette, Layers, LoaderCircle,
 } from 'lucide-react'
 import { TECH } from './techIcons'
 
-export const CV_URL = './Mohammad-Aslam-CV.pdf'
+export const CV_FILE = 'Mohammad-Aslam-CV.pdf'
+export const CV_URL = `./${CV_FILE}`
+
+/* ------------------------------------------------------------------ */
+/*  CV DOWNLOAD                                                        */
+/*  Fetches the PDF as a blob, triggers the save, and keeps a spinner  */
+/*  visible for at least ~0.7s so the action is clearly acknowledged.  */
+/* ------------------------------------------------------------------ */
+export function useDownloadCV() {
+  const [loading, setLoading] = useState(false)
+  const busy = useRef(false)
+
+  const downloadCV = async () => {
+    if (busy.current) return
+    busy.current = true
+    setLoading(true)
+    const started = Date.now()
+
+    const saveBlob = (blob: Blob) => {
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = CV_FILE
+      a.rel = 'noopener'
+      a.style.display = 'none'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
+    }
+
+    try {
+      const res = await fetch(CV_URL, { cache: 'no-store' })
+      if (!res.ok) throw new Error(`CV request failed: ${res.status}`)
+      saveBlob(await res.blob())
+    } catch {
+      // Network/fetch failure: fall back to a plain browser download.
+      const a = document.createElement('a')
+      a.href = CV_URL
+      a.download = CV_FILE
+      a.rel = 'noopener'
+      a.style.display = 'none'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+    } finally {
+      const remaining = Math.max(0, 700 - (Date.now() - started))
+      if (remaining > 0) await new Promise((resolve) => window.setTimeout(resolve, remaining))
+      busy.current = false
+      setLoading(false)
+    }
+  }
+
+  return { loading, downloadCV }
+}
 
 /* ------------------------------------------------------------------ */
 /*  WORDMARK                                                           */
@@ -28,6 +82,7 @@ const LINKS = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact']
 
 export function Nav({ active = 'Home', links = LINKS }: { active?: string; links?: string[] }) {
   const [open, setOpen] = useState(false)
+  const { loading: cvLoading, downloadCV } = useDownloadCV()
   return (
     <header className="nav">
       <div className="nav-left">
@@ -46,9 +101,19 @@ export function Nav({ active = 'Home', links = LINKS }: { active?: string; links
       </div>
 
       <div className="nav-cta">
-        <a className="btn btn-primary btn-sm" href={CV_URL} download="Mohammad-Aslam-CV.pdf">
-          Download CV <Download size={14} strokeWidth={2.2} />
-        </a>
+        <button
+          type="button"
+          className={'btn btn-primary btn-sm' + (cvLoading ? ' is-loading' : '')}
+          onClick={downloadCV}
+          aria-busy={cvLoading}
+          aria-label={cvLoading ? 'Preparing CV download' : undefined}
+        >
+          {cvLoading ? (
+            <>Preparing CV <LoaderCircle size={14} strokeWidth={2.4} className="spin" aria-hidden="true" /></>
+          ) : (
+            <>Download CV <Download size={14} strokeWidth={2.2} aria-hidden="true" /></>
+          )}
+        </button>
         <button
           type="button"
           className="nav-burger"
@@ -72,8 +137,21 @@ export function Nav({ active = 'Home', links = LINKS }: { active?: string; links
               {l}
             </a>
           ))}
-          <a href={CV_URL} download="Mohammad-Aslam-CV.pdf" onClick={() => setOpen(false)} style={{ color: '#5eb2ff' }}>
-            Download CV
+          <a
+            href={CV_URL}
+            download={CV_FILE}
+            aria-busy={cvLoading}
+            onClick={(e) => {
+              e.preventDefault()
+              void downloadCV().then(() => setOpen(false))
+            }}
+            style={{ color: '#5eb2ff', display: 'flex', alignItems: 'center', gap: 8 }}
+          >
+            {cvLoading ? (
+              <>Preparing CV <LoaderCircle size={14} strokeWidth={2.4} className="spin" aria-hidden="true" /></>
+            ) : (
+              'Download CV'
+            )}
           </a>
         </div>
       )}

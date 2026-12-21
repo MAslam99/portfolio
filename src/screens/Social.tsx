@@ -4,6 +4,11 @@ import { ChevronLeft, ChevronRight, Mail, MapPin, ArrowRight, Send, Rocket, Chec
 import { BrandIcon, Stars } from '../ui'
 import face from '../assets/aslam-face.png'
 
+const SOCIALS = [
+  { name: 'github', href: 'https://github.com/MAslam99', label: 'GitHub' },
+  { name: 'linkedin', href: 'https://www.linkedin.com/in/mohammad-aslam-shaikh', label: 'LinkedIn' },
+]
+
 /* ------------------------------------------------------------------ */
 /*  TESTIMONIALS                                                       */
 /* ------------------------------------------------------------------ */
@@ -122,21 +127,16 @@ export function Contact() {
           </div>
 
           <div className="socials">
-            {['github', 'linkedin', 'x', 'youtube'].map((s) => (
+            {SOCIALS.map((s) => (
               <a
-                key={s}
+                key={s.name}
                 className="social-circle"
-                href={
-                  s === 'github' ? 'https://github.com/MAslam99'
-                    : s === 'linkedin' ? 'https://www.linkedin.com/in/mohammadaslam99'
-                      : s === 'x' ? 'https://x.com/mohammadaslam99'
-                        : 'https://www.youtube.com/@mohammadaslam99'
-                }
+                href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={s}
+                aria-label={s.label}
               >
-                <BrandIcon name={s} size={17} />
+                <BrandIcon name={s.name} size={17} />
               </a>
             ))}
           </div>
@@ -201,22 +201,17 @@ export function Footer() {
       <div style={{ marginLeft: 34 }}>
         <div className="flabel">Connect With Me</div>
         <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
-          {['github', 'linkedin', 'x', 'youtube'].map((s) => (
+          {SOCIALS.map((s) => (
             <a
-              key={s}
+              key={s.name}
               className="social-circle"
               style={{ width: 30, height: 30 }}
-              href={
-                s === 'github' ? 'https://github.com/MAslam99'
-                  : s === 'linkedin' ? 'https://www.linkedin.com/in/mohammadaslam99'
-                    : s === 'x' ? 'https://x.com/mohammadaslam99'
-                      : 'https://www.youtube.com/@mohammadaslam99'
-              }
+              href={s.href}
               target="_blank"
               rel="noreferrer"
-              aria-label={s}
+              aria-label={s.label}
             >
-              <BrandIcon name={s} size={14} />
+              <BrandIcon name={s.name} size={14} />
             </a>
           ))}
         </div>

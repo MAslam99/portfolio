@@ -197,7 +197,7 @@ ${fontFaces}
 <div class="page">
   <div class="name">Mohammad Aslam</div>
   <div class="contact">
-    <a href="mailto:aslammushaikh@gmail.com">aslammushaikh@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/mohammadaslam99">linkedin.com/in/mohammadaslam99</a><span class="sep">|</span><a href="https://github.com/MAslam99">github.com/MAslam99</a>
+    <a href="mailto:aslammushaikh@gmail.com">aslammushaikh@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/mohammad-aslam-shaikh">linkedin.com/in/mohammad-aslam-shaikh</a><span class="sep">|</span><a href="https://github.com/MAslam99">github.com/MAslam99</a>
   </div>
 ${section('Education', education)}
 ${section('Experience', experience)}

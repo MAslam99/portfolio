@@ -142,8 +142,8 @@ widely:
 
 - **Email:** `aslammushaikh@gmail.com` (used in About, Contact, Footer, CV and the `mailto:` form).
 - **Location:** Pakistan.
-- **Social links:** `github.com/MAslam99`, plus placeholder LinkedIn / X / YouTube URLs
-  (`mohammadaslam99`).
+- **Social links:** GitHub (`github.com/MAslam99`) and LinkedIn
+  (`linkedin.com/in/mohammad-aslam-shaikh`). No other social accounts are linked.
 - **Projects:** two projects are shown — the AI-Driven Smart Coach Service Management
   System (final-year project) and a Point of Sale desktop application. Links point to
   the GitHub profile; previews are hand-built HTML/CSS mocks (`Shot` in `ui.tsx`).

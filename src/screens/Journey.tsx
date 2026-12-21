@@ -1,6 +1,8 @@
 ﻿import { GraduationCap, Trophy, Award, Star } from 'lucide-react'
 import { BrandIcon } from '../ui'
 
+const QUEST = 'Quaid-e-Awam University of Engineering, Science & Technology (QUEST), Nawabshah'
+
 export function Experience() {
   return (
     <div className="screen" style={{ height: 667 }}>
@@ -29,7 +31,7 @@ export function Experience() {
               <div className="tl-year">2022 – 2026</div>
               <div>
                 <div className="tl-title">BS Computer Science</div>
-                <div className="tl-org">QUEST, Nawabshah</div>
+                <div className="tl-org">{QUEST}</div>
                 <div className="tl-note">Graduated with 3rd Position</div>
               </div>
             </div>
@@ -56,7 +58,7 @@ export function Experience() {
             Education
           </div>
           <h3 className="h3">BS Computer Science</h3>
-          <div className="uni">QUEST, Nawabshah</div>
+          <div className="uni">{QUEST}</div>
           <div className="meta">(2022 – 2026) · 3rd Position</div>
           <div className="edu-sep" />
           <h3 className="h3">Intermediate (HSSC)</h3>
@@ -68,8 +70,8 @@ export function Experience() {
   )
 }
 
-const CERTS = [
-  { brand: 'quest', label: 'QUEST Nawabshah', t: '3rd Position', color: '#c9a227' },
+const CERTS: { brand: string; label: string; cap?: string; t: string; color: string }[] = [
+  { brand: 'quest', label: 'Quaid-e-Awam University (QUEST)', cap: `${QUEST} — BS Computer Science, 3rd Position`, t: '3rd Position', color: '#c9a227' },
   { brand: 'google', label: 'Google', t: 'AI Essentials', color: '#4285F4' },
   { brand: 'meta', label: 'Meta', t: 'Front-End Developer', color: '#0668E1' },
 ]
@@ -127,9 +129,19 @@ export function Achievements() {
               <div className="sig r">{c.brand === 'quest' ? 'Vice Chancellor' : 'Instructor'}</div>
             </div>
             <div className="cert-cap">
-              {c.label}
-              <br />
-              {c.brand === 'quest' ? 'BS Computer Science — 3rd Position' : c.t}
+              {c.cap ? (
+                <>
+                  {c.cap.split(' — ')[0]}
+                  <br />
+                  {c.cap.split(' — ')[1]}
+                </>
+              ) : (
+                <>
+                  {c.label}
+                  <br />
+                  {c.t}
+                </>
+              )}
             </div>
           </div>
         ))}

@@ -15,7 +15,7 @@ const LISTS = [
 
 export default function Skills() {
   return (
-    <div className="screen" style={{ height: 1295 }}>
+    <div className="screen" style={{ height: 840 }}>
       <div className="skills-head">
         <div>
           <h2 className="h2">Skills &amp; Expertise</h2>

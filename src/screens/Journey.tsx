@@ -147,7 +147,7 @@ const CERTS = [
 
 export function Achievements() {
   return (
-    <div className="screen" style={{ height: 705 }}>
+    <div className="screen ach-screen" style={{ height: 705 }}>
       <div className="ach-head">
         <h2 className="h2" style={{ fontSize: 50 }}>Achievements &amp; Certifications</h2>
         <p className="sub" style={{ marginTop: 8, fontSize: 17 }}>My accomplishments and recognition</p>

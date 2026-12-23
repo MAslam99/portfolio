@@ -37,7 +37,7 @@ export default function Home() {
           <div className="home-role">Full Stack Developer &amp; AI Enthusiast</div>
 
           <p className="body">
-            I build modern web applications, explore new technologies,<br className="hide-sm" />
+            I build modern web applications, explore new technologies,<br className="hide-sm" />{' '}
             and turn ideas into impactful solutions.
           </p>
 

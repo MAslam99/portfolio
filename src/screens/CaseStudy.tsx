@@ -85,10 +85,6 @@ export default function CaseStudy() {
           </span>
         </button>
 
-        <a className="case-all" href="#projects">
-          <ArrowLeft size={13} /> Back to Projects
-        </a>
-
         <button
           type="button"
           className="case-nav case-next"

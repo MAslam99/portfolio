@@ -1,7 +1,6 @@
-﻿import { ArrowRight, ExternalLink } from 'lucide-react'
+﻿import { ArrowRight } from 'lucide-react'
 import { Shot, BrandIcon, DotsDeco } from '../ui'
-
-const GH = 'https://github.com/MAslam99'
+import { PROJECTS, openCaseStudy } from '../projects'
 
 export default function Projects() {
   return (
@@ -15,57 +14,30 @@ export default function Projects() {
       </div>
 
       <div className="featured-stack">
-        <div className="card featured">
-          <div className="shot">
-            <Shot kind="coach" />
-          </div>
-          <div className="featured-body">
-            <h3 className="h3">AI-Driven Smart Coach Service Management System</h3>
-            <p>
-              Final-year project: an AI-driven, distributed platform for intercity
-              bus booking, live GPS tracking and fleet analytics across Pakistan.
-            </p>
-            <div className="tag-row">
-              <span className="tag">Final Year Project</span>
-              <span className="tag">AI / ML</span>
-              <span className="tag">React</span>
-              <span className="tag">Node.js</span>
-              <span className="tag">PostgreSQL</span>
+        {PROJECTS.map((p) => (
+          <div className="card featured" key={p.id}>
+            <div className="shot">
+              <Shot kind={p.kind} />
             </div>
-            <div className="link-row">
-              <a className="link-pill" href={GH} target="_blank" rel="noreferrer">
-                <BrandIcon name="github" size={14} /> GitHub
-              </a>
-              <a className="link-pill" href="#casestudy">
-                Case Study <ArrowRight size={14} />
-              </a>
+            <div className="featured-body">
+              <h3 className="h3">{p.name}</h3>
+              <p>{p.summary}</p>
+              <div className="tag-row">
+                {p.tags.map((t) => (
+                  <span className="tag" key={t}>{t}</span>
+                ))}
+              </div>
+              <div className="link-row">
+                <a className="link-pill" href={p.repo} target="_blank" rel="noreferrer">
+                  <BrandIcon name="github" size={14} /> GitHub
+                </a>
+                <a className="link-pill" href="#casestudy" onClick={() => openCaseStudy(p.id)}>
+                  Case Study <ArrowRight size={14} />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div className="card featured">
-          <div className="shot">
-            <Shot kind="pos" />
-          </div>
-          <div className="featured-body">
-            <h3 className="h3">Point of Sale Desktop Application</h3>
-            <p>
-              A desktop point-of-sale application for general stores — fast billing,
-              inventory management and daily sales tracking in one place.
-            </p>
-            <div className="tag-row">
-              <span className="tag">Desktop Application</span>
-              <span className="tag">Billing</span>
-              <span className="tag">Inventory</span>
-              <span className="tag">Sales Tracking</span>
-            </div>
-            <div className="link-row">
-              <a className="link-pill" href={GH} target="_blank" rel="noreferrer">
-                <BrandIcon name="github" size={14} /> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   )

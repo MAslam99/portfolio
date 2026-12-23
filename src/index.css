@@ -637,6 +637,14 @@ a { color: inherit; }
   gap: 54px;
   padding: 34px 56px 0;
   height: 686px;
+  animation: caseFade 0.3s ease both;
+}
+@keyframes caseFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-wrap { animation: none; }
 }
 .case-shot {
   height: 552px;
@@ -666,24 +674,68 @@ a { color: inherit; }
   left: 56px;
   right: 56px;
   bottom: 26px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
+  gap: 16px;
 }
 .case-nav {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  height: 48px;
-  padding: 0 22px;
-  border-radius: 999px;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 20px;
+  border-radius: 16px;
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.2;
   color: #dbe8fa;
   background: rgba(13, 27, 47, 0.7);
   border: 1px solid var(--line);
   text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
+.case-nav:hover {
+  border-color: rgba(95, 178, 255, 0.45);
+  background: rgba(18, 38, 66, 0.85);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.case-nav:focus-visible, .case-all:focus-visible {
+  outline: 2px solid #4aa6ff;
+  outline-offset: 2px;
+}
+.case-nav svg { flex: none; color: #6cb6ff; }
+.case-prev { justify-self: start; text-align: left; }
+.case-next { justify-self: end; text-align: right; }
+.case-nav-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.case-prev .case-nav-text { align-items: flex-start; }
+.case-next .case-nav-text { align-items: flex-end; }
+.case-nav-k {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #86a9d4;
+  line-height: 1.1;
+}
+.case-nav-t { font-size: 14px; font-weight: 600; line-height: 1.25; color: #eef5ff; }
+.case-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9fb6d4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+.case-all:hover { color: #ffffff; background: rgba(126, 175, 255, 0.08); }
 
 /* ============================================================
    EXPERIENCE
@@ -1105,6 +1157,20 @@ textarea.field { height: 106px; padding: 12px 14px; resize: none; }
   .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .screen.ach-screen { height: auto !important; padding-bottom: 40px; }
   .ach-head .h2 { font-size: clamp(36px, 3.7vw, 50px) !important; }
+  .case-body .h2 { font-size: 42px; }
+  .case-block { margin-top: 18px; }
+  .case-body .btn { margin-top: 22px; }
+}
+
+/* ---- case study: stack when the side column gets too narrow (901–1279px) ---- */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .screen.case-screen { height: auto !important; padding-bottom: 32px; }
+  .case-wrap { grid-template-columns: 1fr; height: auto; gap: 30px; padding: 32px 40px 0; }
+  .case-shot { height: clamp(320px, 44vw, 480px); }
+  .case-body { padding-top: 0; }
+  .case-body .h2 { font-size: clamp(34px, 4.4vw, 46px); }
+  .case-body .body { max-width: 620px; }
+  .case-foot { position: static; margin: 30px 40px 0; }
 }
 
 /* ============================================================
@@ -1243,11 +1309,21 @@ textarea.field { height: 106px; padding: 12px 14px; resize: none; }
   .featured .shot { height: 200px; }
   .featured-body .h3 { font-size: 20px; }
 
+  .screen.case-screen { padding-bottom: 26px; }
   .case-wrap { grid-template-columns: 1fr; height: auto; padding: 24px 20px 0; gap: 26px; }
   .case-shot { height: 320px; }
+  .case-body { padding-top: 0; }
   .case-body .h2 { font-size: 28px; }
-  .case-foot { position: static; margin: 28px 20px 0; gap: 10px; }
-  .case-nav { height: 42px; padding: 0 16px; font-size: 13px; gap: 8px; white-space: nowrap; }
+  .case-foot {
+    position: static;
+    margin: 26px 20px 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .case-prev, .case-next { align-self: stretch; justify-self: stretch; width: 100%; padding: 8px 14px; gap: 9px; border-radius: 15px; }
+  .case-all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .case-nav-k { font-size: 9.5px; letter-spacing: 0.1em; }
+  .case-nav-t { font-size: 13px; }
 
   .exp-head, .ach-head, .tst-head { padding: 34px 20px 0; }
   .exp-head .h2, .tst-head .h2, .contact-info .h2 { font-size: 30px; }
@@ -1376,4 +1452,16 @@ textarea.field { height: 106px; padding: 12px 14px; resize: none; }
     border: 1px solid rgba(95, 178, 255, 0.3);
     background: rgba(95, 178, 255, 0.08);
   }
+
+  .screen.case-screen { padding-bottom: 22px; }
+  .case-wrap { padding: 20px 16px 0; gap: 22px; }
+  .case-shot { height: 290px; }
+  .case-body .h2 { font-size: 26px; }
+  .case-block { margin-top: 18px; }
+  .case-foot { margin: 22px 16px 0; gap: 8px; }
+  .case-prev, .case-next { padding: 8px 11px; gap: 7px; border-radius: 14px; }
+  .case-nav svg { width: 14px; height: 14px; }
+  .case-nav-k { font-size: 9px; letter-spacing: 0.08em; }
+  .case-nav-t { font-size: 12.5px; }
+  .case-all { font-size: 12.5px; padding: 6px 10px; }
 }

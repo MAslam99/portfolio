@@ -16,7 +16,7 @@ export function Experience() {
           <div className="tl-item">
             <span className="dot" />
             <div className="tl-row">
-              <div className="tl-year">2023 – Present</div>
+              <div className="tl-year">2023 – 2026</div>
               <div>
                 <div className="tl-title">Software Developer</div>
                 <div className="tl-org">Ishraq Innovation</div>

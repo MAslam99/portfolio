@@ -64,7 +64,7 @@ const experience = `
       <div class="entry">
         <div class="row">
           <div class="t">Software Developer</div>
-          <div class="loc">2023 – Present</div>
+          <div class="loc">2023 – 2026</div>
         </div>
         <div class="row">
           <div class="o">Ishraq Innovation</div>

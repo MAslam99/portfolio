@@ -1,4 +1,4 @@
-﻿import { GraduationCap, Trophy, Award, Star } from 'lucide-react'
+﻿import { GraduationCap, Trophy, Award, Star, ArrowUpRight } from 'lucide-react'
 import { BrandIcon } from '../ui'
 
 const QUEST = 'Quaid-e-Awam University of Engineering, Science & Technology (QUEST), Nawabshah'
@@ -28,11 +28,23 @@ export function Experience() {
           <div className="tl-item">
             <span className="dot" />
             <div className="tl-row">
+              <div className="tl-year">Jan – Feb 2026</div>
+              <div>
+                <div className="tl-title">Internship Program</div>
+                <div className="tl-org">Inter Services Public Relations (ISPR)</div>
+                <div className="tl-note">Successfully completed the ISPR internship program.</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="tl-item">
+            <span className="dot" />
+            <div className="tl-row">
               <div className="tl-year">2022 – 2026</div>
               <div>
                 <div className="tl-title">BS Computer Science</div>
                 <div className="tl-org">{QUEST}</div>
-                <div className="tl-note">Graduated with 3rd Position</div>
+                <div className="tl-note">Graduated with 3rd Position · 3.22 CGPA</div>
               </div>
             </div>
           </div>
@@ -59,7 +71,7 @@ export function Experience() {
           </div>
           <h3 className="h3">BS Computer Science</h3>
           <div className="uni">{QUEST}</div>
-          <div className="meta">(2022 – 2026) · 3rd Position</div>
+          <div className="meta">(2022 – 2026) · 3rd Position · 3.22 CGPA</div>
           <div className="edu-sep" />
           <h3 className="h3">Intermediate (HSSC)</h3>
           <div className="uni">Government Degree College Larkana</div>
@@ -70,10 +82,67 @@ export function Experience() {
   )
 }
 
-const CERTS: { brand: string; label: string; cap?: string; t: string; color: string }[] = [
-  { brand: 'quest', label: 'Quaid-e-Awam University (QUEST)', cap: `${QUEST} — BS Computer Science, 3rd Position`, t: '3rd Position', color: '#c9a227' },
-  { brand: 'google', label: 'Google', t: 'AI Essentials', color: '#4285F4' },
-  { brand: 'meta', label: 'Meta', t: 'Front-End Developer', color: '#0668E1' },
+const CERTS = [
+  {
+    issuer: 'Inter Services Public Relations (ISPR)',
+    title: 'ISPR Internship Program',
+    meta: 'Jan – Feb 2026',
+    color: '#5fb2ff',
+    icon: <Star size={14} strokeWidth={2.2} />,
+    img: './certificates/thumbs/ispr-internship.jpg',
+    href: './certificates/ispr-internship.jpg',
+    alt: 'Inter Services Public Relations (ISPR) Internship Program certificate',
+  },
+  {
+    issuer: 'Google · Coursera',
+    title: 'Google Cybersecurity Professional Certificate',
+    meta: 'Nov 2024 · 8 courses',
+    color: '#7aa9f7',
+    icon: <BrandIcon name="google" size={14} />,
+    img: './certificates/thumbs/google-cybersecurity.jpg',
+    href: './certificates/google-cybersecurity.pdf',
+    alt: 'Google Cybersecurity Professional Certificate (Coursera)',
+  },
+  {
+    issuer: 'Google · Coursera',
+    title: 'Google AI Essentials',
+    meta: 'Oct 2024 · Online course',
+    color: '#7aa9f7',
+    icon: <BrandIcon name="google" size={14} />,
+    img: './certificates/thumbs/google-ai-essentials.jpg',
+    href: './certificates/google-ai-essentials.pdf',
+    alt: 'Google AI Essentials certificate (Coursera)',
+  },
+  {
+    issuer: 'Quaid-e-Awam University (QUEST)',
+    title: 'Certificate of Academic Excellence — 3rd Position',
+    meta: 'Nov 2026 · 3.22 CGPA',
+    color: '#f5b83d',
+    icon: <GraduationCap size={14} strokeWidth={2.1} />,
+    img: './certificates/thumbs/quest-3rd-position.jpg',
+    href: './certificates/quest-3rd-position.jpg',
+    alt: 'QUEST Certificate of Academic Excellence for 3rd Position',
+  },
+  {
+    issuer: 'Govt. Pilot Higher Secondary School Larkana',
+    title: 'Certificate of Appreciation — Science & Art Festival',
+    meta: 'Feb 2020 · Best Student of School',
+    color: '#f5b83d',
+    icon: <Award size={14} strokeWidth={2.1} />,
+    img: './certificates/thumbs/pilot-school-appreciation.jpg',
+    href: './certificates/pilot-school-appreciation.jpg',
+    alt: 'Govt. Pilot Higher Secondary School Larkana Certificate of Appreciation',
+  },
+  {
+    issuer: 'Larkana Talented Students',
+    title: 'Certificate of Achievement — 3rd Larkana Talent Expo 2020',
+    meta: 'Mar 2020',
+    color: '#f5b83d',
+    icon: <Trophy size={14} strokeWidth={2.1} />,
+    img: './certificates/thumbs/larkana-talent-expo-2020.jpg',
+    href: './certificates/larkana-talent-expo-2020.jpg',
+    alt: '3rd Larkana Talent Expo 2020 Certificate of Achievement',
+  },
 ]
 
 export function Achievements() {
@@ -95,8 +164,8 @@ export function Achievements() {
         <div className="card ach-stat">
           <Award size={26} color="#f5b83d" strokeWidth={1.8} />
           <div>
-            <div className="n">3</div>
-            <div className="l">Certifications</div>
+            <div className="n">6</div>
+            <div className="l">Certificates</div>
           </div>
         </div>
         <div className="card ach-stat">
@@ -110,40 +179,24 @@ export function Achievements() {
 
       <div className="certs">
         {CERTS.map((c) => (
-          <div key={c.label + c.t}>
-            <div className="cert">
-              <div className="brand" style={{ color: c.color }}>
-                {c.brand === 'quest' ? <GraduationCap size={16} /> : <BrandIcon name={c.brand} size={16} />}
-                {c.label}
-              </div>
-              <div className="line" />
-              <div className="t1">{c.t}</div>
-              <div className="t2">{c.brand === 'quest' ? 'Certificate of Achievement' : 'Certificate of Completion'}</div>
-              <div className="t3">
-                {c.brand === 'quest'
-                  ? 'Awarded to Mohammad Aslam — BS Computer Science, Class of 2026'
-                  : 'This certificate is awarded to Mohammad Aslam'}
-              </div>
-              <div className="seal" />
-              <div className="sig l">{c.brand === 'quest' ? 'Registrar' : 'Director'}</div>
-              <div className="sig r">{c.brand === 'quest' ? 'Vice Chancellor' : 'Instructor'}</div>
-            </div>
-            <div className="cert-cap">
-              {c.cap ? (
-                <>
-                  {c.cap.split(' — ')[0]}
-                  <br />
-                  {c.cap.split(' — ')[1]}
-                </>
-              ) : (
-                <>
-                  {c.label}
-                  <br />
-                  {c.t}
-                </>
-              )}
-            </div>
-          </div>
+          <a
+            key={c.title}
+            className="cert-card"
+            href={c.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View certificate: ${c.title}`}
+          >
+            <span className="cert-thumb">
+              <img src={c.img} alt={c.alt} loading="lazy" />
+            </span>
+            <span className="cert-info">
+              <span className="cert-issuer" style={{ color: c.color }}>{c.icon}{c.issuer}</span>
+              <span className="cert-title">{c.title}</span>
+              <span className="cert-meta">{c.meta}</span>
+              <span className="cert-view">View certificate <ArrowUpRight size={13} strokeWidth={2.2} /></span>
+            </span>
+          </a>
         ))}
       </div>
     </div>

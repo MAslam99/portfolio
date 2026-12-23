@@ -44,7 +44,7 @@ const education = `
           <div class="loc">Nawabshah, Sindh</div>
         </div>
         <div class="row">
-          <div class="o">Bachelor of Science in Computer Science; 3rd Position</div>
+          <div class="o">Bachelor of Science in Computer Science; 3rd Position (3.22 CGPA)</div>
           <div class="d">2022 – 2026</div>
         </div>
         <div class="note">Relevant coursework: Data Structures, Algorithms, Databases, Operating Systems, Software Engineering, AI/ML</div>
@@ -73,6 +73,18 @@ const experience = `
           <li>Build and maintain modern, responsive web applications for real-world clients.</li>
           <li>Design REST APIs with Node.js and Express and model data in MongoDB and MySQL.</li>
           <li>Collaborate on UI/UX, performance and accessibility improvements across products.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="row">
+          <div class="t">Internship Program</div>
+          <div class="loc">Jan 2026 – Feb 2026</div>
+        </div>
+        <div class="row">
+          <div class="o">Inter Services Public Relations (ISPR)</div>
+        </div>
+        <ul>
+          <li>Successfully completed the Inter Services Public Relations (ISPR) Internship Program (12 January – 20 February 2026).</li>
         </ul>
       </div>`
 
@@ -103,6 +115,35 @@ const skills = `
         <div class="skill"><b>Databases:</b> MongoDB, MySQL, PostgreSQL, Redis, SQLite</div>
         <div class="skill"><b>Libraries:</b> PyTorch, pandas, NumPy, Scikit-learn, Whisper, LangChain</div>
         <div class="skill"><b>Developer Tools:</b> Git, GitHub, Docker, Postman, VS Code, Figma, Linux</div>
+      </div>`
+
+const certifications = `
+      <div class="entry">
+        <div class="row">
+          <div class="t">Google Cybersecurity Professional Certificate</div>
+          <div class="loc">Nov 2024</div>
+        </div>
+        <div class="row">
+          <div class="o">Google · Coursera (8-course professional certificate)</div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="row">
+          <div class="t">Google AI Essentials</div>
+          <div class="loc">Oct 2024</div>
+        </div>
+        <div class="row">
+          <div class="o">Google · Coursera (online course)</div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="row">
+          <div class="t">Certificate of Academic Excellence — 3rd Position</div>
+          <div class="loc">Nov 2026</div>
+        </div>
+        <div class="row">
+          <div class="o">Quaid-e-Awam University (QUEST), 16th Convocation</div>
+        </div>
       </div>`
 
 const html = `<!doctype html>
@@ -203,6 +244,7 @@ ${section('Education', education)}
 ${section('Experience', experience)}
 ${section('Projects', projects)}
 ${section('Technical Skills', skills)}
+${section('Certifications', certifications)}
 </div>
 </body>
 </html>`

@@ -147,5 +147,8 @@ widely:
 - **Projects:** two projects are shown — the AI-Driven Smart Coach Service Management
   System (final-year project) and a Point of Sale desktop application. Links point to
   the GitHub profile; previews are hand-built HTML/CSS mocks (`Shot` in `ui.tsx`).
-- **Company names, testimonials and non-QUEST certificates:** illustrative.
+- **Company names and testimonials:** illustrative.
+- **Certificates:** real certificates (ISPR internship, Google Cybersecurity, Google AI
+  Essentials, QUEST 3rd Position, Govt. Pilot HSS Larkana appreciation, 3rd Larkana Talent
+  Expo 2020) live in `public/certificates/`; the Achievements section links to them.
 - **Phone:** none is published on the site.
